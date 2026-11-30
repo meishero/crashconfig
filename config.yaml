@@ -741,7 +741,7 @@ rules:
   - RULE-SET,usd_domain,Wallet
 
   # 测速与 BT tracker 直连
-  - RULE-SET,networktest_domain,DIRECT
+  - RULE-SET,networktest_domain,NetWorkTest
   - RULE-SET,trackerslist_domain,DIRECT
 
   # 网盘与资源站
