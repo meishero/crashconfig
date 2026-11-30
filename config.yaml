@@ -516,7 +516,7 @@ proxy-groups:
   - name: NETFLIX
     type: select
     proxies: *full_list
-    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Netflex.png"
+    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Netflix.png"
 
   - name: Spotify
     type: select
@@ -526,7 +526,7 @@ proxy-groups:
   - name: Foreign Meida
     type: select
     proxies: *full_list
-    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/ForeignMeida.png"
+    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/ForeignMedia.png"
     
   - name: Google
     type: select
@@ -561,7 +561,7 @@ proxy-groups:
   - name: Wallet
     type: select
     proxies: *full_list
-    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Game.png"
+    icon: "https://cdn.jsdelivr.net/gh/s0lnce/mofish-icon@main/mihomo/pure/corner/wallet.png"
 
   - name: OneDrive
     type: select
