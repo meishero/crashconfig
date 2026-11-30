@@ -490,6 +490,36 @@ proxy-groups:
     proxies: *full_list
     icon: "https://cdn.jsdelivr.net/gh/s0lnce/mofish-icon@main/mihomo/pure/corner/youtube.png"
 
+  - name: "Disney+"
+    type: select
+    proxies: *full_list
+
+  - name: "Max"
+    type: select
+    proxies: *full_list
+
+  - name: "Prime Video"
+    type: select
+    proxies: *full_list
+
+  - name: "BILIBILI"
+    type: select
+    proxies: *full_list
+    default-selected: DIRECT
+#    icon: "https://cdn.jsdelivr.net/gh/s0lnce/mofish-icon@main/mihomo/pure/corner/microsoft.png"
+
+  - name: NETFLIX
+    type: select
+    proxies: *full_list
+    icon: "https://cdn.jsdelivr.net/gh/s0lnce/mofish-icon@main/mihomo/pure/corner/netflix.png"
+
+  - name: "Spotify"
+    type: select
+    proxies: *full_list
+
+  - name: "Foreign Meida"
+    type: select
+    proxies: *full_list
   - name: Google
     type: select
     proxies: *full_list
@@ -510,10 +540,10 @@ proxy-groups:
     proxies: *full_list
     icon: "https://cdn.jsdelivr.net/gh/s0lnce/mofish-icon@main/mihomo/pure/corner/douyin.png"
 
-  - name: NETFLIX
+  - name: Steam
     type: select
     proxies: *full_list
-    icon: "https://cdn.jsdelivr.net/gh/s0lnce/mofish-icon@main/mihomo/pure/corner/netflix.png"
+    icon: "https://cdn.jsdelivr.net/gh/s0lnce/mofish-icon@main/mihomo/pure/corner/steam.png"
 
   - name: Games
     type: select
@@ -525,10 +555,10 @@ proxy-groups:
     proxies: *full_list
     icon: "https://cdn.jsdelivr.net/gh/s0lnce/mofish-icon@main/mihomo/pure/corner/wallet.png"
 
-  - name: Steam
+  - name: OneDrive
     type: select
     proxies: *full_list
-    icon: "https://cdn.jsdelivr.net/gh/s0lnce/mofish-icon@main/mihomo/pure/corner/steam.png"
+    icon: "https://cdn.jsdelivr.net/gh/s0lnce/mofish-icon@main/mihomo/pure/corner/onedrive.png"
 
   - name: Microsoft
     type: select
@@ -536,10 +566,6 @@ proxy-groups:
     default-selected: DIRECT
     icon: "https://cdn.jsdelivr.net/gh/s0lnce/mofish-icon@main/mihomo/pure/corner/microsoft.png"
 
-  - name: OneDrive
-    type: select
-    proxies: *full_list
-    icon: "https://cdn.jsdelivr.net/gh/s0lnce/mofish-icon@main/mihomo/pure/corner/onedrive.png"
 
   - name: Apple
     type: select
@@ -548,7 +574,7 @@ proxy-groups:
 
 # 规则路由
 rules:
-  - AND,((RULE-SET,cn!_domain),(DST-PORT,443),(NETWORK,UDP)),REJECT
+  - AND,((DST-PORT,443),(NETWORK,UDP),(RULE-SET,cn!_domain)),REJECT
   - DST-PORT,3478,REJECT-DROP   #webrtc泄露 拒绝所有通过 3478 端口的 STUN 探测
   - DST-PORT,19302,REJECT-DROP  #webrtc泄露 拒绝谷歌专用的 STUN 端口
 
@@ -667,52 +693,79 @@ rules:
   - DOMAIN,cdn.gh-proxy.com,DIRECT
   - DOMAIN,cdn.gh-proxy.org,DIRECT
   - DOMAIN,v6.gh-proxy.org,DIRECT
-  - DOMAIN,api.github.com,默认代理 
+#  - DOMAIN,api.github.com,默认代理 
   - DOMAIN,cdn.jsdelivr.net,DIRECT
 
 
-#规则集规则  
+#规则集规则
   - RULE-SET,private_ip,DIRECT,no-resolve
   - RULE-SET,private_domain,DIRECT
-  - RULE-SET,networktest_domain,NetWorkTest
   - RULE-SET,ads_domain,Ads
-  - RULE-SET,trackerslist_domain,DIRECT
-  - RULE-SET,applications_text,DIRECT  
-  - RULE-SET,PanVod,DIRECT,no-resolve
-  - RULE-SET,ResourceSite,DIRECT,no-resolve  
+#  - RULE-SET,applications_text,DIRECT,no-resolve
+
+  # 国内细分，子集必须先于全集
+  - RULE-SET,microsoftcn_domain,DIRECT
+  - RULE-SET,applecn_domain,DIRECT
+  - RULE-SET,googlecn_domain,DIRECT
+  - RULE-SET,steamcn_domain,DIRECT
+  - RULE-SET,gamescn_domain,DIRECT
+
+  # AI 置于平台之前，Google19 条重合域名归 AI
   - RULE-SET,ai_domain,AI
+  
+  # 媒体细分
+  - RULE-SET,netflix_domain,NETFLIX
+  - RULE-SET,disney_domain,Disney+
+  - RULE-SET,max_domain,Max
+  - RULE-SET,primevideo_domain,Prime Video
   - RULE-SET,youtube_domain,YouTube
+  - RULE-SET,tiktok_domain,TikTok
+  - RULE-SET,bilibili_domain,BILIBILI
+  - RULE-SET,spotify_domain,Spotify
+  - RULE-SET,media_domain,Foreign Meida
+
+  # 平台
   - RULE-SET,google_domain,Google
   - RULE-SET,github_domain,GitHub
-  - RULE-SET,onedrive_domain,OneDrive
-  - RULE-SET,microsoftcn_domain,DIRECT
-  - RULE-SET,microsoft_domain,Microsoft
-  - RULE-SET,applecn_domain,DIRECT
-  - RULE-SET,apple_domain,Apple
   - RULE-SET,telegram_domain,Telegram
-  - RULE-SET,tiktok_domain,TikTok
-  - RULE-SET,netflix_domain,NETFLIX
+  - RULE-SET,onedrive_domain,OneDrive
+  - RULE-SET,microsoft_domain,Microsoft
+  - RULE-SET,apple_domain,Apple
+  - RULE-SET,steam_domain,Steam
+  - RULE-SET,games_domain,Games
+
+  # 钱包
   - RULE-SET,paypal_domain,Wallet
   - RULE-SET,binance_domain,Wallet
   - RULE-SET,okx_domain,Wallet
   - RULE-SET,usd_domain,Wallet
-  - RULE-SET,steamcn_domain,DIRECT
-  - RULE-SET,steam_domain,Steam
-  - RULE-SET,gamescn_domain,DIRECT
-  - RULE-SET,games_domain,Games
+
+  # 测速与 BT tracker 直连
+  - RULE-SET,networktest_domain,DIRECT
+  - RULE-SET,trackerslist_domain,DIRECT
+
+  # 网盘与资源站
+  - RULE-SET,PanVod,DIRECT,no-resolve
+  - RULE-SET,ResourceSite,DIRECT,no-resolve
+
+  # 被墙域名必须抢在 cn 前面
+  - RULE-SET,gfw_domain,默认代理
+
+  # 国内外总集
   - RULE-SET,cn_domain,DIRECT
   - RULE-SET,cn!_domain,默认代理
-  
+
+#,no-resolve 先不加 走这里在查一次dns好了  
   - RULE-SET,google_ip,Google
   - RULE-SET,apple_ip,Apple
   - RULE-SET,telegram_ip,Telegram
   - RULE-SET,netflix_ip,NETFLIX
+  - RULE-SET,media_ip,Foreign Meida
   - RULE-SET,cn_ip,DIRECT
 
 
   - MATCH,漏网之鱼
 
-# 规则集提供者
 # 规则集提供者
 rule-providers:
   # ===== domain + text =====
@@ -888,6 +941,46 @@ rule-providers:
     url: "https://cdn.jsdelivr.net/gh/eulac-dev/Proxy@main/Shadowrocket/Rules/PanVod.list"
     path: "./ruleset/PanVod.list"
 
+  googlecn_domain:
+    <<: *domain_mrs
+    url: "https://cdn.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/google-cn.mrs"
+    path: "./ruleset/google-cn.mrs"
+
+  disney_domain:
+    <<: *domain_mrs
+    url: "https://cdn.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/disney.mrs"
+    path: "./ruleset/disney.mrs"
+
+  max_domain:
+    <<: *domain_mrs
+    url: "https://cdn.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/max.mrs"
+    path: "./ruleset/max.mrs"
+
+  primevideo_domain:
+    <<: *domain_mrs
+    url: "https://cdn.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/primevideo.mrs"
+    path: "./ruleset/primevideo.mrs"
+
+  bilibili_domain:
+    <<: *domain_mrs
+    url: "https://cdn.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/bilibili.mrs"
+    path: "./ruleset/bilibili.mrs"
+
+  spotify_domain:
+    <<: *domain_mrs
+    url: "https://cdn.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/spotify.mrs"
+    path: "./ruleset/spotify.mrs"
+
+  media_domain:
+    <<: *domain_mrs
+    url: "https://cdn.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/media.mrs"
+    path: "./ruleset/media.mrs"
+
+  gfw_domain:
+    <<: *domain_mrs
+    url: "https://cdn.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/gfw.mrs"
+    path: "./ruleset/gfw.mrs"
+    
   # ===== ipcidr + mrs =====
   google_ip:
     <<: &ipcidr_mrs
@@ -901,7 +994,7 @@ rule-providers:
 
   apple_ip:
     <<: *ipcidr_mrs
-    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/apple.mrs"
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo-lite/geoip/apple.mrs"
     path: "./ruleset/apple_ip.mrs"
 
   telegram_ip:
@@ -923,3 +1016,9 @@ rule-providers:
     <<: *ipcidr_mrs
     url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/private.mrs"
     path: "./ruleset/private_ip.mrs"
+
+  media_ip:
+    <<: *ipcidr_mrs
+    url: "https://cdn.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/mediaip.mrs"
+    path: "./ruleset/mediaip.mrs"
+
