@@ -8,11 +8,11 @@ proxy-providers:
       enable: true
       lazy: true
       url: "https://cp.cloudflare.com/generate_204"
-      interval: 300
+      interval: 234
       # 并发测速为16
       # concurrency: 16
       # 超时时间为1.5s，如果存在丢包重传，时间肯定比较大，扔掉那些丢包严重的
-      timeout: 1500
+      timeout: 2000
     override:
       udp: true
       skip-cert-verify: true
@@ -28,11 +28,11 @@ proxy-providers:
       enable: true
       lazy: true
       url: "https://cp.cloudflare.com/generate_204"
-      interval: 300
+      interval: 234
       # 并发测速为16
       # concurrency: 16
       # 超时时间为1.5s，如果存在丢包重传，时间肯定比较大，扔掉那些丢包严重的
-      timeout: 1500
+      timeout: 2000
     override:
       udp: true
       skip-cert-verify: true
@@ -48,11 +48,11 @@ proxy-providers:
       enable: true
       lazy: true
       url: "https://cp.cloudflare.com/generate_204"
-      interval: 300
+      interval: 234
       # 并发测速为16
       # concurrency: 16
       # 超时时间为1.5s，如果存在丢包重传，时间肯定比较大，扔掉那些丢包严重的
-      timeout: 1500
+      timeout: 2000
     override:
       udp: true
       skip-cert-verify: true
@@ -134,6 +134,8 @@ tun:
   strict-route: true
   route-exclude-address-set: #将规则集 IP 加入防火墙使其绕过路由，仅支持 Linux，且需要 nftables 以及 auto-route 和 auto-redirect 已启用
     - cn_ip
+  loopback-address:    # ← 新增：把 10.7.0.1 当本机回环  模拟LocalDevVPN ios自签功能
+    - 10.7.0.1
     
 # 流量嗅探
 sniffer:
@@ -293,13 +295,13 @@ proxy-groups:
   - name: 电信自动选择
     type: url-test
     url: "https://cp.cloudflare.com/generate_204"
-    interval: 300
+    interval: 234
     tolerance: 38
     empty-fallback: REJECT
     use:
       - edgetunnel-dianxin
     lazy: true
-    timeout: 1500
+    timeout: 2000
     max-failed-times: 3 # 默认 5 次，超过最大失败次数则触发一次强制健康检查
     icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png
 
@@ -314,12 +316,12 @@ proxy-groups:
   - name: 电信故障转移
     type: fallback
     url: "https://cp.cloudflare.com/generate_204"
-    interval: 300
+    interval: 234
     empty-fallback: REJECT
     use:
       - edgetunnel-dianxin
     lazy: true
-    timeout: 1500
+    timeout: 2000
     max-failed-times: 3 # 默认 5 次，超过最大失败次数则触发一次强制健康检查
     hidden: true
     icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/ULB.png
@@ -328,12 +330,12 @@ proxy-groups:
   - name: 电信负载均衡散列
     type: load-balance
     url: "https://cp.cloudflare.com/generate_204"
-    interval: 300
+    interval: 234
     empty-fallback: REJECT
     use:
       - edgetunnel-dianxin
     lazy: true
-    timeout: 1500
+    timeout: 2000
     max-failed-times: 3 # 默认 5 次，超过最大失败次数则触发一次强制健康检查
     hidden: true
     strategy: consistent-hashing
@@ -343,12 +345,12 @@ proxy-groups:
   - name: 电信负载均衡轮询
     type: load-balance
     url: "https://cp.cloudflare.com/generate_204"
-    interval: 300
+    interval: 234
     empty-fallback: REJECT
     use:
       - edgetunnel-dianxin
     lazy: true
-    timeout: 1500
+    timeout: 2000
     max-failed-times: 3 # 默认 5 次，超过最大失败次数则触发一次强制健康检查
     hidden: true
     strategy: round-robin
@@ -358,13 +360,13 @@ proxy-groups:
   - name: 移动自动选择
     type: url-test
     url: "https://cp.cloudflare.com/generate_204"
-    interval: 300
+    interval: 234
     tolerance: 38
     empty-fallback: REJECT
     use:
       - edgetunnel-yidong
     lazy: true
-    timeout: 1500
+    timeout: 2000
     max-failed-times: 3 # 默认 5 次，超过最大失败次数则触发一次强制健康检查
     icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png
 
@@ -379,12 +381,12 @@ proxy-groups:
   - name: 移动故障转移
     type: fallback
     url: "https://cp.cloudflare.com/generate_204"
-    interval: 300
+    interval: 234
     empty-fallback: REJECT
     use:
       - edgetunnel-yidong
     lazy: true
-    timeout: 1500
+    timeout: 2000
     max-failed-times: 3 # 默认 5 次，超过最大失败次数则触发一次强制健康检查
     hidden: true
     icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/ULB.png
@@ -393,12 +395,12 @@ proxy-groups:
   - name: 移动负载均衡散列
     type: load-balance
     url: "https://cp.cloudflare.com/generate_204"
-    interval: 300
+    interval: 234
     empty-fallback: REJECT
     use:
       - edgetunnel-yidong
     lazy: true
-    timeout: 1500
+    timeout: 2000
     max-failed-times: 3 # 默认 5 次，超过最大失败次数则触发一次强制健康检查
     strategy: consistent-hashing
     hidden: true
@@ -408,12 +410,12 @@ proxy-groups:
   - name: 移动负载均衡轮询
     type: load-balance
     url: "https://cp.cloudflare.com/generate_204"
-    interval: 300
+    interval: 234
     empty-fallback: REJECT
     use:
       - edgetunnel-yidong
     lazy: true
-    timeout: 1500
+    timeout: 2000
     max-failed-times: 3 # 默认 5 次，超过最大失败次数则触发一次强制健康检查
     strategy: round-robin
     hidden: true
@@ -423,13 +425,13 @@ proxy-groups:
   - name: 一元机场vip自动选择
     type: url-test
     url: "https://cp.cloudflare.com/generate_204"
-    interval: 300
+    interval: 234
     tolerance: 38
     empty-fallback: REJECT
     use:
       - 一元机场vip
     lazy: true
-    timeout: 1500
+    timeout: 2000
     max-failed-times: 3 # 默认 5 次，超过最大失败次数则触发一次强制健康检查
     icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png
 
@@ -481,7 +483,7 @@ proxy-groups:
   - name: NetWorkTest
     type: select
     proxies: *full_list
-    icon: "https://cdn.jsdelivr.net/gh/s0lnce/mofish-icon@main/mihomo/pure/corner/ai.png"
+    icon: "https://cdn.jsdelivr.net/gh/s0lnce/mofish-icon@main/mihomo/pure/corner/speedtest.png"
 
   - name: YouTube
     type: select
@@ -516,7 +518,7 @@ proxy-groups:
   - name: Games
     type: select
     proxies: *full_list
-    icon: "https://cdn.jsdelivr.net/gh/s0lnce/mofish-icon@main/mihomo/pure/corner/netflix.png"
+    icon: "https://cdn.jsdelivr.net/gh/s0lnce/mofish-icon@main/mihomo/pure/corner/game.png"
 
   - name: Wallet
     type: select
