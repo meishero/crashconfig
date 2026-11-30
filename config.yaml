@@ -203,7 +203,7 @@ dns:
   use-hosts: true # 查询 hosts
   default-nameserver:
     - https://223.5.5.5/dns-query
-#    - https://119.29.29.29/dns-query
+    - https://119.29.29.29/dns-query
 #    - 2400:3200::1
 #    - system
   proxy-server-nameserver:
@@ -218,8 +218,10 @@ dns:
     - https://doh.pub/dns-query#disable-qtype-65=true
     "rule-set:fakeipfilter_!cn":
     - https://8.8.8.8/dns-query#默认代理&disable-qtype-65=true
+    - https://1.1.1.1/dns-query#默认代理&disable-qtype-65=true
   nameserver:
     - https://8.8.8.8/dns-query#默认代理&ecs=223.5.5.0/24
+    - https://1.1.1.1/dns-query#默认代理&ecs=223.5.5.0/24
   # fallback:
     # - https://8.8.8.8/dns-query#默认代理
   # fallback-filter:
@@ -289,7 +291,7 @@ proxy-groups:
       - DIRECT
       - REJECT-DROP
       - REJECT
-    icon: "https://cdn.jsdelivr.net/gh/s0lnce/mofish-icon@main/mihomo/pure/corner/select.png"
+    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Clubhouse.png"
     
   # 电信自动选择
   - name: 电信自动选择
@@ -303,14 +305,14 @@ proxy-groups:
     lazy: true
     timeout: 2000
     max-failed-times: 3 # 默认 5 次，超过最大失败次数则触发一次强制健康检查
-    icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png
+    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png"
 
   # 电信手动选择
   - name: 电信手动选择
     type: select
     use:
       - edgetunnel-dianxin
-    icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Clubhouse.png
+    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Clubhouse.png"
 
   # 电信故障转移
   - name: 电信故障转移
@@ -324,7 +326,7 @@ proxy-groups:
     timeout: 2000
     max-failed-times: 3 # 默认 5 次，超过最大失败次数则触发一次强制健康检查
     hidden: true
-    icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/ULB.png
+    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/ULB.png"
 
   # 电信负载均衡散列
   - name: 电信负载均衡散列
@@ -339,7 +341,7 @@ proxy-groups:
     max-failed-times: 3 # 默认 5 次，超过最大失败次数则触发一次强制健康检查
     hidden: true
     strategy: consistent-hashing
-    icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Round_Robin_1.png
+    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Round_Robin_1.png"
 
   # 电信负载均衡轮询
   - name: 电信负载均衡轮询
@@ -354,7 +356,7 @@ proxy-groups:
     max-failed-times: 3 # 默认 5 次，超过最大失败次数则触发一次强制健康检查
     hidden: true
     strategy: round-robin
-    icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Round_Robin.png
+    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Round_Robin.png"
 
   # 移动自动选择
   - name: 移动自动选择
@@ -368,14 +370,14 @@ proxy-groups:
     lazy: true
     timeout: 2000
     max-failed-times: 3 # 默认 5 次，超过最大失败次数则触发一次强制健康检查
-    icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png
+    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png"
 
   # 移动手动选择
   - name: 移动手动选择
     type: select
     use:
       - edgetunnel-yidong
-    icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Clubhouse.png
+    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Clubhouse.png"
 
   # 移动故障转移
   - name: 移动故障转移
@@ -389,7 +391,7 @@ proxy-groups:
     timeout: 2000
     max-failed-times: 3 # 默认 5 次，超过最大失败次数则触发一次强制健康检查
     hidden: true
-    icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/ULB.png
+    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/ULB.png"
 
   # 移动负载均衡散列
   - name: 移动负载均衡散列
@@ -404,7 +406,7 @@ proxy-groups:
     max-failed-times: 3 # 默认 5 次，超过最大失败次数则触发一次强制健康检查
     strategy: consistent-hashing
     hidden: true
-    icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Round_Robin_1.png
+    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Round_Robin_1.png"
 
   # 移动负载均衡轮询
   - name: 移动负载均衡轮询
@@ -419,7 +421,7 @@ proxy-groups:
     max-failed-times: 3 # 默认 5 次，超过最大失败次数则触发一次强制健康检查
     strategy: round-robin
     hidden: true
-    icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Round_Robin.png
+    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Round_Robin.png"
 
   # 一元机场vip自动选择
   - name: 一元机场vip自动选择
@@ -433,14 +435,14 @@ proxy-groups:
     lazy: true
     timeout: 2000
     max-failed-times: 3 # 默认 5 次，超过最大失败次数则触发一次强制健康检查
-    icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png
+    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png"
 
   # 一元机场vip手动选择
   - name: 一元机场vip手动选择
     type: select
     use:
       - 一元机场vip
-    icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Clubhouse.png
+    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Clubhouse.png"
     
   # 漏网之鱼 —— 定义 &full_list
   - name: 漏网之鱼
@@ -464,7 +466,7 @@ proxy-groups:
       - DIRECT
       - REJECT-DROP
       - REJECT
-    icon: "https://cdn.jsdelivr.net/gh/s0lnce/mofish-icon@main/mihomo/pure/corner/final.png"
+    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Final.png"
 
   - name: Ads
     type: select
@@ -473,12 +475,12 @@ proxy-groups:
       - PASS
       - DIRECT
       - REJECT
-    icon: "https://cdn.jsdelivr.net/gh/s0lnce/mofish-icon@main/mihomo/pure/corner/ai.png"
+    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Advertising.png"
 
   - name: AI
     type: select
     proxies: *full_list
-    icon: "https://cdn.jsdelivr.net/gh/s0lnce/mofish-icon@main/mihomo/pure/corner/ai.png"
+    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/AI.png"
 
   - name: NetWorkTest
     type: select
@@ -488,89 +490,94 @@ proxy-groups:
   - name: YouTube
     type: select
     proxies: *full_list
-    icon: "https://cdn.jsdelivr.net/gh/s0lnce/mofish-icon@main/mihomo/pure/corner/youtube.png"
+    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/YouTube.png"
 
-  - name: "Disney+"
+  - name: Disney+
     type: select
     proxies: *full_list
+    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Disney+.png"
 
-  - name: "Max"
+  - name: HBOMax
     type: select
     proxies: *full_list
+    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/HBO_Max.png"
 
-  - name: "Prime Video"
+  - name: Prime Video
     type: select
     proxies: *full_list
+    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Prime_Video.png"
 
-  - name: "BILIBILI"
+  - name: BILIBILI
     type: select
     proxies: *full_list
     default-selected: DIRECT
-#    icon: "https://cdn.jsdelivr.net/gh/s0lnce/mofish-icon@main/mihomo/pure/corner/microsoft.png"
+    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/bilibili.png"
 
   - name: NETFLIX
     type: select
     proxies: *full_list
-    icon: "https://cdn.jsdelivr.net/gh/s0lnce/mofish-icon@main/mihomo/pure/corner/netflix.png"
+    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Netflex.png"
 
-  - name: "Spotify"
+  - name: Spotify
     type: select
     proxies: *full_list
+    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Spotify.png"
 
-  - name: "Foreign Meida"
+  - name: Foreign Meida
     type: select
     proxies: *full_list
+    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/ForeignMeida.png"
+    
   - name: Google
     type: select
     proxies: *full_list
-    icon: "https://cdn.jsdelivr.net/gh/s0lnce/mofish-icon@main/mihomo/pure/corner/google.png"
+    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Google.png"
 
   - name: GitHub
     type: select
     proxies: *full_list
-    icon: "https://cdn.jsdelivr.net/gh/s0lnce/mofish-icon@main/mihomo/pure/corner/github.png"
+    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/GitHub.png"
 
   - name: Telegram
     type: select
     proxies: *full_list
-    icon: "https://cdn.jsdelivr.net/gh/s0lnce/mofish-icon@main/mihomo/pure/corner/telegram.png"
+    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Telegram.png"
 
   - name: TikTok
     type: select
     proxies: *full_list
-    icon: "https://cdn.jsdelivr.net/gh/s0lnce/mofish-icon@main/mihomo/pure/corner/douyin.png"
+    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/TikTok.png"
 
   - name: Steam
     type: select
     proxies: *full_list
-    icon: "https://cdn.jsdelivr.net/gh/s0lnce/mofish-icon@main/mihomo/pure/corner/steam.png"
+    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Steam.png"
 
   - name: Games
     type: select
     proxies: *full_list
-    icon: "https://cdn.jsdelivr.net/gh/s0lnce/mofish-icon@main/mihomo/pure/corner/game.png"
+    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Game.png"
 
   - name: Wallet
     type: select
     proxies: *full_list
-    icon: "https://cdn.jsdelivr.net/gh/s0lnce/mofish-icon@main/mihomo/pure/corner/wallet.png"
+    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Game.png"
 
   - name: OneDrive
     type: select
     proxies: *full_list
-    icon: "https://cdn.jsdelivr.net/gh/s0lnce/mofish-icon@main/mihomo/pure/corner/onedrive.png"
+    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/OneDrive.png"
 
   - name: Microsoft
     type: select
     proxies: *full_list
     default-selected: DIRECT
-    icon: "https://cdn.jsdelivr.net/gh/s0lnce/mofish-icon@main/mihomo/pure/corner/microsoft.png"
-
+    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Microsoft.png"
 
   - name: Apple
     type: select
     proxies: *full_list
-    icon: "https://cdn.jsdelivr.net/gh/s0lnce/mofish-icon@main/mihomo/pure/corner/apple.png"
+    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Apple.png"
 
 # 规则路由
 rules:
@@ -716,7 +723,7 @@ rules:
   # 媒体细分
   - RULE-SET,netflix_domain,NETFLIX
   - RULE-SET,disney_domain,Disney+
-  - RULE-SET,max_domain,Max
+  - RULE-SET,max_domain,HBOMax
   - RULE-SET,primevideo_domain,Prime Video
   - RULE-SET,youtube_domain,YouTube
   - RULE-SET,tiktok_domain,TikTok
