@@ -700,8 +700,8 @@ rules:
   - RULE-SET,steam_domain,Steam
   - RULE-SET,gamescn_domain,DIRECT
   - RULE-SET,games_domain,Games
-  - RULE-SET,cn!_domain,默认代理
   - RULE-SET,cn_domain,DIRECT
+  - RULE-SET,cn!_domain,默认代理
   
   - RULE-SET,google_ip,Google
   - RULE-SET,apple_ip,Apple
@@ -854,12 +854,12 @@ rule-providers:
 
   trackerslist_domain:
     <<: *domain_mrs
-    url: "https://cdn.jsdelivr.net/gh/DustinWin/ruleset_geodata@refs/heads/mihomo-ruleset/trackerslist.mrs"
+    url: "https://cdn.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/trackerslist.mrs"
     path: "./ruleset/trackerslist.mrs"
 
   networktest_domain:
     <<: *domain_mrs
-    url: "https://cdn.jsdelivr.net/gh/DustinWin/ruleset_geodata@refs/heads/mihomo-ruleset/networktest.mrs"
+    url: "https://cdn.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/networktest.mrs"
     path: "./ruleset/networktest.mrs"
 
   ads_domain:
@@ -875,7 +875,7 @@ rule-providers:
       proxy: DIRECT
       behavior: classical
       format: text
-    url: "https://cdn.jsdelivr.net/gh/DustinWin/ruleset_geodata@refs/heads/mihomo-ruleset/applications.list"
+    url: "https://cdn.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/applications.list"
     path: "./ruleset/applications.list"
 
   ResourceSite:
@@ -901,7 +901,7 @@ rule-providers:
 
   apple_ip:
     <<: *ipcidr_mrs
-    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo-lite/geoip/apple.mrs"
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/apple.mrs"
     path: "./ruleset/apple_ip.mrs"
 
   telegram_ip:
