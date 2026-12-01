@@ -144,7 +144,7 @@ sniffer:
 # 1、真实ip  此时host="" 如baidu DNS时返回真实ip  TLL内 LRU（4096 条）反查命中 dnsmode=dnsmapping 保留dstip 填写host->嗅探判断  
 #                                                                 没命中  dnsmode=dnsnormal->嗅探判断 无论udp和tcp的
 # 2、fakeip  此时host="" 如国外的域名 DNS时由内核返回 访问时fakeip的有记录 反查命中 dnsmode为DNSFakeIP 清空dstip（假ip） 填写host->嗅探判断  
-#                                                                  没命中 如果是udp直接丢弃  如果是tcp host="" ->嗅探判断
+#                                                                  没命中 如果是udp直接丢弃？貌似不对 也要进入嗅探判断 通过嗅探尝试挽救一次 只有quic的可能嗅探成功  非quic的嗅探完也是失败丢弃   如果是tcp host="" ->嗅探判断
 # 3、纯ip直连 此时host=""  dstip有值  TLL内 LRU（4096 条）容量淘汰反查没命中 host依旧为空 dnsmode=dnsnormal->嗅探判断 无论udp和tcp的
 
 # 嗅探判断
