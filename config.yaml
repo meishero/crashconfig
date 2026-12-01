@@ -213,7 +213,7 @@ dns:
     - https://dns.alidns.com/dns-query
     - https://doh.pub/dns-query
   nameserver-policy:
-    "rule-set:cn_domain,private_domain,fakeipfilter_cn,steamcn_domain,microsoftcn_domain,applecn_domain,gamescn_domain,applications_text,trackerslist_domain":
+    "rule-set:cn_domain,private_domain,fakeipfilter_cn,steamcn_domain,microsoftcn_domain,applecn_domain,gamescn_domain":
     - https://dns.alidns.com/dns-query#disable-qtype-65=true
     - https://doh.pub/dns-query#disable-qtype-65=true
     "rule-set:fakeipfilter_!cn":
@@ -237,8 +237,8 @@ dns:
     - rule-set:applecn_domain
     - rule-set:steamcn_domain
     - rule-set:gamescn_domain
-    - rule-set:applications_text
-    - rule-set:trackerslist_domain
+#    - rule-set:applications_text
+#    - rule-set:trackerslist_domain
     
 # 代理策略组
 proxy-groups:
@@ -486,7 +486,7 @@ rules:
 
   # 测速与 BT tracker 直连
   - RULE-SET,networktest_domain,NetWorkTest
-  - RULE-SET,trackerslist_domain,DIRECT
+#  - RULE-SET,trackerslist_domain,DIRECT
 
   # 网盘与资源站
   - RULE-SET,PanVod,DIRECT,no-resolve
@@ -540,7 +540,7 @@ rule-providers:
   cn_domain: {<<: *domain_mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/cn.mrs', path: './ruleset/cn.mrs'}
   gamescn_domain: {<<: *domain_mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-games-cn.mrs', path: './ruleset/games-cn.mrs'}
   games_domain: {<<: *domain_mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-games.mrs', path: './ruleset/games.mrs'}
-  trackerslist_domain: {<<: *domain_mrs, url: 'https://cdn.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/trackerslist.mrs', path: './ruleset/trackerslist.mrs'}
+#  trackerslist_domain: {<<: *domain_mrs, url: 'https://cdn.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/trackerslist.mrs', path: './ruleset/trackerslist.mrs'}
   networktest_domain: {<<: *domain_mrs, url: 'https://cdn.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/networktest.mrs', path: './ruleset/networktest.mrs'}
   ads_domain: {<<: *domain_mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-ads-all.mrs', path: './ruleset/ads.mrs'}
 
