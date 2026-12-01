@@ -42,7 +42,7 @@ proxy-providers:
     
   一元机场vip:
     type: http
-    interval: 2100
+    interval: 43200
     proxy: DIRECT
     health-check:
       enable: true
