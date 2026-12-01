@@ -171,7 +171,7 @@ sniffer:
   enable: true
   override-destination: false  #默认是true  决定"嗅到的结果怎么用"
   force-dns-mapping: false   #强制嗅探 决定"要不要嗅探" 当连接的域名是从 DNS mapping 表反查出来的时候，强制去读一遍 SNI 就是不信任ip反查来的domain 要重新自己查 quic从inital包加密sni  tls从tls握手时sni http从包中host
-  parse-pure-ip: true
+  parse-pure-ip: true    
   sniff:
     HTTP:
       ports: [80, 8080-8880]
@@ -183,8 +183,8 @@ sniffer:
   skip-domain:   #出口时决定 不阻止嗅探本身，嗅探后 只阻止把结果写回
     - "Mijia Cloud"
     - "+.push.apple.com"
-  force-domain:               # 强制进行嗅探的域名
-    - "+.v2ex.com"
+#  force-domain:               # 强制进行嗅探的域名
+#    - "+.v2ex.com"
 
 # DNS设置
 dns:
@@ -195,7 +195,7 @@ dns:
   ipv6: true
 #  ipv6-timeout: 300 # 单位：ms，内部双栈并发时，向上游查询 AAAA 时，等待 AAAA 的时间，默认 100ms
   enhanced-mode: fake-ip
-  fake-ip-ttl: 1
+#  fake-ip-ttl: 1   #1 秒的映射寿命意味着浏览器并发加载十几个子资源时，映射表在反复过期、重新写入，反查命中率下降，压力全部转移到嗅探上
   fake-ip-range: 198.18.0.0/15
   fake-ip-range6: 2001:2::/64
   fake-ip-filter-mode: blacklist
