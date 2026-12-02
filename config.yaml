@@ -321,6 +321,9 @@ rules:
   - DST-PORT,3478,REJECT-DROP   #webrtc泄露 拒绝所有通过 3478 端口的 STUN 探测
   - DST-PORT,19302,REJECT-DROP  #webrtc泄露 拒绝谷歌专用的 STUN 端口
 
+  - IP-CIDR,1.1.1.1/32,默认代理,no-resolve  #dns开启遵循规则时，如果没有nameserver没有指定#走节点  那就要在这里在这里走规则  快速返回掉 虽然下面也会命中 这里快点走
+  - IP-CIDR,8.8.8.8/32,默认代理,no-resolve  #dns开启遵循规则时，如果没有nameserver没有指定#走节点  那就要在这里在这里走规则  快速返回掉 虽然下面也会命中 这里快点走  
+
   - DOMAIN-SUFFIX,googleapis.cn,Google      #Hosts已经添加了 这里保底
   - DOMAIN-SUFFIX,xn--ngstr-lra8j.com,Google #Google商店的东西
   
