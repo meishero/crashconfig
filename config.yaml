@@ -106,7 +106,7 @@ external-controller: :9999
 secret:
 external-ui: ui
 external-ui-name: meta_xd
-external-ui-url: "https://cdn.jsdelivr.net/gh/juewuy/ShellCrash@update/bin/dashboard/meta_xd.tar.gz"
+external-ui-url: "https://gh-proxy.org/https://raw.githubusercontent.com/juewuy/ShellCrash/update/bin/dashboard/meta_xd.tar.gz"
 
 #routing-mark: 7894 # 配置 fwmark 仅用于 Linux 和route-exclude-address-set冲突
 
@@ -257,78 +257,78 @@ dns:
 # 代理策略组
 proxy-groups:
   # 默认代理
-  - {name: 默认代理, type: select, proxies: [电信代理, 移动代理, 一元机场vip代理, DIRECT, REJECT-DROP, REJECT], icon: 'https://cdn.jsdelivr.net/gh/s0lnce/mofish-icon@main/mihomo/pure/corner/select.png'}
+  - {name: 默认代理, type: select, proxies: [电信代理, 移动代理, 一元机场vip代理, DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/s0lnce/mofish-icon/main/mihomo/pure/corner/select.png'}
 
   # 电信代理
-  - {name: 电信代理, type: select, proxies: [电信自动选择, 电信手动选择, 电信故障转移, 电信负载均衡散列, 电信负载均衡轮询, DIRECT, REJECT-DROP, REJECT], icon: 'https://cdn.jsdelivr.net/gh/s0lnce/mofish-icon@main/mihomo/pure/corner/select.png'}
+  - {name: 电信代理, type: select, proxies: [电信自动选择, 电信手动选择, 电信故障转移, 电信负载均衡散列, 电信负载均衡轮询, DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/s0lnce/mofish-icon/main/mihomo/pure/corner/select.png'}
 
   # 移动代理
-  - {name: 移动代理, type: select, proxies: [移动自动选择, 移动手动选择, 移动故障转移, 移动负载均衡散列, 移动负载均衡轮询, DIRECT, REJECT-DROP, REJECT], icon: 'https://cdn.jsdelivr.net/gh/s0lnce/mofish-icon@main/mihomo/pure/corner/select.png'}
+  - {name: 移动代理, type: select, proxies: [移动自动选择, 移动手动选择, 移动故障转移, 移动负载均衡散列, 移动负载均衡轮询, DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/s0lnce/mofish-icon/main/mihomo/pure/corner/select.png'}
 
   # 一元机场vip
-  - {name: 一元机场vip代理, type: select, proxies: [一元机场vip自动选择, 一元机场vip手动选择, DIRECT, REJECT-DROP, REJECT], icon: 'https://cdn.jsdelivr.net/gh/s0lnce/mofish-icon@main/mihomo/pure/corner/select.png'}
+  - {name: 一元机场vip代理, type: select, proxies: [一元机场vip自动选择, 一元机场vip手动选择, DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/s0lnce/mofish-icon/main/mihomo/pure/corner/select.png'}
 
   # 电信自动选择
-  - {name: 电信自动选择, type: url-test, url: 'https://cp.cloudflare.com/generate_204', interval: 234, tolerance: 38, empty-fallback: REJECT, use: [edgetunnel-dianxin], lazy: true, timeout: 2000, max-failed-times: 3, icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png'}
+  - {name: 电信自动选择, type: url-test, url: 'https://cp.cloudflare.com/generate_204', interval: 234, tolerance: 38, empty-fallback: REJECT, use: [edgetunnel-dianxin], lazy: true, timeout: 2000, max-failed-times: 3, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png'}
 
   # 电信手动选择
-  - {name: 电信手动选择, type: select, use: [edgetunnel-dianxin], icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Clubhouse.png'}
+  - {name: 电信手动选择, type: select, use: [edgetunnel-dianxin], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Clubhouse.png'}
 
   # 电信故障转移
-  - {name: 电信故障转移, type: fallback, url: 'https://cp.cloudflare.com/generate_204', interval: 234, empty-fallback: REJECT, use: [edgetunnel-dianxin], lazy: true, timeout: 2000, max-failed-times: 3, hidden: true, icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/ULB.png'}
+  - {name: 电信故障转移, type: fallback, url: 'https://cp.cloudflare.com/generate_204', interval: 234, empty-fallback: REJECT, use: [edgetunnel-dianxin], lazy: true, timeout: 2000, max-failed-times: 3, hidden: true, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/ULB.png'}
 
   # 电信负载均衡散列
-  - {name: 电信负载均衡散列, type: load-balance, url: 'https://cp.cloudflare.com/generate_204', interval: 234, empty-fallback: REJECT, use: [edgetunnel-dianxin], lazy: true, timeout: 2000, max-failed-times: 3, hidden: true, strategy: consistent-hashing, icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Round_Robin_1.png'}
+  - {name: 电信负载均衡散列, type: load-balance, url: 'https://cp.cloudflare.com/generate_204', interval: 234, empty-fallback: REJECT, use: [edgetunnel-dianxin], lazy: true, timeout: 2000, max-failed-times: 3, hidden: true, strategy: consistent-hashing, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Round_Robin_1.png'}
 
   # 电信负载均衡轮询
-  - {name: 电信负载均衡轮询, type: load-balance, url: 'https://cp.cloudflare.com/generate_204', interval: 234, empty-fallback: REJECT, use: [edgetunnel-dianxin], lazy: true, timeout: 2000, max-failed-times: 3, hidden: true, strategy: round-robin, icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Round_Robin.png'}
+  - {name: 电信负载均衡轮询, type: load-balance, url: 'https://cp.cloudflare.com/generate_204', interval: 234, empty-fallback: REJECT, use: [edgetunnel-dianxin], lazy: true, timeout: 2000, max-failed-times: 3, hidden: true, strategy: round-robin, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Round_Robin.png'}
 
   # 移动自动选择
-  - {name: 移动自动选择, type: url-test, url: 'https://cp.cloudflare.com/generate_204', interval: 234, tolerance: 38, empty-fallback: REJECT, use: [edgetunnel-yidong], lazy: true, timeout: 2000, max-failed-times: 3, icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png'}
+  - {name: 移动自动选择, type: url-test, url: 'https://cp.cloudflare.com/generate_204', interval: 234, tolerance: 38, empty-fallback: REJECT, use: [edgetunnel-yidong], lazy: true, timeout: 2000, max-failed-times: 3, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png'}
 
   # 移动手动选择
-  - {name: 移动手动选择, type: select, use: [edgetunnel-yidong], icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Clubhouse.png'}
+  - {name: 移动手动选择, type: select, use: [edgetunnel-yidong], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Clubhouse.png'}
 
   # 移动故障转移
-  - {name: 移动故障转移, type: fallback, url: 'https://cp.cloudflare.com/generate_204', interval: 234, empty-fallback: REJECT, use: [edgetunnel-yidong], lazy: true, timeout: 2000, max-failed-times: 3, hidden: true, icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/ULB.png'}
+  - {name: 移动故障转移, type: fallback, url: 'https://cp.cloudflare.com/generate_204', interval: 234, empty-fallback: REJECT, use: [edgetunnel-yidong], lazy: true, timeout: 2000, max-failed-times: 3, hidden: true, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/ULB.png'}
 
   # 移动负载均衡散列
-  - {name: 移动负载均衡散列, type: load-balance, url: 'https://cp.cloudflare.com/generate_204', interval: 234, empty-fallback: REJECT, use: [edgetunnel-yidong], lazy: true, timeout: 2000, max-failed-times: 3, strategy: consistent-hashing, hidden: true, icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Round_Robin_1.png'}
+  - {name: 移动负载均衡散列, type: load-balance, url: 'https://cp.cloudflare.com/generate_204', interval: 234, empty-fallback: REJECT, use: [edgetunnel-yidong], lazy: true, timeout: 2000, max-failed-times: 3, strategy: consistent-hashing, hidden: true, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Round_Robin_1.png'}
 
   # 移动负载均衡轮询
-  - {name: 移动负载均衡轮询, type: load-balance, url: 'https://cp.cloudflare.com/generate_204', interval: 234, empty-fallback: REJECT, use: [edgetunnel-yidong], lazy: true, timeout: 2000, max-failed-times: 3, strategy: round-robin, hidden: true, icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Round_Robin.png'}
+  - {name: 移动负载均衡轮询, type: load-balance, url: 'https://cp.cloudflare.com/generate_204', interval: 234, empty-fallback: REJECT, use: [edgetunnel-yidong], lazy: true, timeout: 2000, max-failed-times: 3, strategy: round-robin, hidden: true, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Round_Robin.png'}
 
   # 一元机场vip自动选择
-  - {name: 一元机场vip自动选择, type: url-test, url: 'https://cp.cloudflare.com/generate_204', interval: 234, tolerance: 38, empty-fallback: REJECT, use: [一元机场vip], lazy: true, timeout: 2000, max-failed-times: 3, icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png'}
+  - {name: 一元机场vip自动选择, type: url-test, url: 'https://cp.cloudflare.com/generate_204', interval: 234, tolerance: 38, empty-fallback: REJECT, use: [一元机场vip], lazy: true, timeout: 2000, max-failed-times: 3, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png'}
 
   # 一元机场vip手动选择
-  - {name: 一元机场vip手动选择, type: select, use: [一元机场vip], icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Clubhouse.png'}
+  - {name: 一元机场vip手动选择, type: select, use: [一元机场vip], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Clubhouse.png'}
 
   # 漏网之鱼 —— 定义 &full_list
-  - {name: 漏网之鱼, type: select, proxies: &full_list [默认代理, 电信代理, 移动代理, 电信自动选择, 电信手动选择, 电信故障转移, 电信负载均衡散列, 电信负载均衡轮询, 移动自动选择, 移动手动选择, 移动故障转移, 移动负载均衡散列, 移动负载均衡轮询, 一元机场vip自动选择, 一元机场vip手动选择, DIRECT, REJECT-DROP, REJECT], icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Final.png'}
+  - {name: 漏网之鱼, type: select, proxies: &full_list [默认代理, 电信代理, 移动代理, 电信自动选择, 电信手动选择, 电信故障转移, 电信负载均衡散列, 电信负载均衡轮询, 移动自动选择, 移动手动选择, 移动故障转移, 移动负载均衡散列, 移动负载均衡轮询, 一元机场vip自动选择, 一元机场vip手动选择, DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png'}
 
-  - {name: Ads, type: select, proxies: [REJECT-DROP, PASS, DIRECT, REJECT], icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Advertising.png'}
-  - {name: AI, type: select, proxies: *full_list, icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/AI.png'}
-  - {name: NetWorkTest, type: select, proxies: *full_list, icon: 'https://cdn.jsdelivr.net/gh/s0lnce/mofish-icon@main/mihomo/pure/corner/speedtest.png'}
-  - {name: YouTube, type: select, proxies: *full_list, icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/YouTube.png'}
-  - {name: Disney+, type: select, proxies: *full_list, icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Disney+.png'}
-  - {name: HBOMax, type: select, proxies: *full_list, icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/HBO_Max.png'}
-  - {name: Prime Video, type: select, proxies: *full_list, icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Prime_Video.png'}
-  - {name: BILIBILI, type: select, proxies: *full_list, default-selected: DIRECT, icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/bilibili.png'}
-  - {name: NETFLIX, type: select, proxies: *full_list, icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Netflix.png'}
-  - {name: Spotify, type: select, proxies: *full_list, icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Spotify.png'}
-  - {name: Foreign Media, type: select, proxies: *full_list, icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/ForeignMedia.png'}
-  - {name: Google, type: select, proxies: *full_list, icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Google.png'}
-  - {name: GitHub, type: select, proxies: *full_list, icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/GitHub.png'}
-  - {name: Telegram, type: select, proxies: *full_list, icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Telegram.png'}
-  - {name: TikTok, type: select, proxies: *full_list, icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/TikTok.png'}
-  - {name: Steam, type: select, proxies: *full_list, icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Steam.png'}
-  - {name: Games, type: select, proxies: *full_list, icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Game.png'}
-  - {name: Wallet, type: select, proxies: *full_list, icon: 'https://cdn.jsdelivr.net/gh/s0lnce/mofish-icon@main/mihomo/pure/corner/wallet.png'}
-  - {name: OneDrive, type: select, proxies: *full_list, default-selected: DIRECT, icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/OneDrive.png'}
-  - {name: Microsoft, type: select, proxies: *full_list, default-selected: DIRECT, icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Microsoft.png'}
-  - {name: Apple, type: select, proxies: *full_list, default-selected: DIRECT, icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Apple.png'}
-  - {name: Oracle, type: select, proxies: *full_list, default-selected: DIRECT, icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Dark/Oracle.png'}
+  - {name: Ads, type: select, proxies: [REJECT-DROP, PASS, DIRECT, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Advertising.png'}
+  - {name: AI, type: select, proxies: *full_list, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/AI.png'}
+  - {name: NetWorkTest, type: select, proxies: *full_list, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/s0lnce/mofish-icon/main/mihomo/pure/corner/speedtest.png'}
+  - {name: YouTube, type: select, proxies: *full_list, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/YouTube.png'}
+  - {name: Disney+, type: select, proxies: *full_list, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Disney+.png'}
+  - {name: HBOMax, type: select, proxies: *full_list, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/HBO_Max.png'}
+  - {name: Prime Video, type: select, proxies: *full_list, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Prime_Video.png'}
+  - {name: BILIBILI, type: select, proxies: *full_list, default-selected: DIRECT, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/bilibili.png'}
+  - {name: NETFLIX, type: select, proxies: *full_list, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Netflix.png'}
+  - {name: Spotify, type: select, proxies: *full_list, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Spotify.png'}
+  - {name: Foreign Media, type: select, proxies: *full_list, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/ForeignMedia.png'}
+  - {name: Google, type: select, proxies: *full_list, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Google.png'}
+  - {name: GitHub, type: select, proxies: *full_list, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/GitHub.png'}
+  - {name: Telegram, type: select, proxies: *full_list, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Telegram.png'}
+  - {name: TikTok, type: select, proxies: *full_list, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/TikTok.png'}
+  - {name: Steam, type: select, proxies: *full_list, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Steam.png'}
+  - {name: Games, type: select, proxies: *full_list, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Game.png'}
+  - {name: Wallet, type: select, proxies: *full_list, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/s0lnce/mofish-icon/main/mihomo/pure/corner/wallet.png'}
+  - {name: OneDrive, type: select, proxies: *full_list, default-selected: DIRECT, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/OneDrive.png'}
+  - {name: Microsoft, type: select, proxies: *full_list, default-selected: DIRECT, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Microsoft.png'}
+  - {name: Apple, type: select, proxies: *full_list, default-selected: DIRECT, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Apple.png'}
+  - {name: Oracle, type: select, proxies: *full_list, default-selected: DIRECT, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Dark/Oracle.png'}
 
 # 规则路由
 rules:
@@ -532,58 +532,58 @@ rules:
 # 规则集提供者
 rule-providers:
   # ===== domain + text =====
-  fakeipfilter_cn: &domain_text {type: http, interval: 86400, proxy: DIRECT, behavior: domain, format: text, url: 'https://cdn.jsdelivr.net/gh/qichiyuhub/rule@main/rules/fakeipfilter-cn.list', path: './ruleset/fakeipfilter-cn.list'}
-  fakeipfilter_!cn: {<<: *domain_text, url: 'https://cdn.jsdelivr.net/gh/qichiyuhub/rule@main/rules/fakeipfilter-!cn.list', path: './ruleset/fakeipfilter-!cn.list'}
+  fakeipfilter_cn: &domain_text {type: http, interval: 86400, proxy: DIRECT, behavior: domain, format: text, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/qichiyuhub/rule/main/rules/fakeipfilter-cn.list', path: './ruleset/fakeipfilter-cn.list'}
+  fakeipfilter_!cn: {<<: *domain_text, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/qichiyuhub/rule/main/rules/fakeipfilter-!cn.list', path: './ruleset/fakeipfilter-!cn.list'}
 
   # ===== domain + mrs =====
-  private_domain: &domain_mrs {type: http, interval: 86400, proxy: DIRECT, behavior: domain, format: mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/private.mrs', path: './ruleset/private.mrs'}
-  ai_domain: {<<: *domain_mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-ai-!cn.mrs', path: './ruleset/category-ai-!cn.mrs'}
-  youtube_domain: {<<: *domain_mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/youtube.mrs', path: './ruleset/youtube.mrs'}
-  google_domain: {<<: *domain_mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/google.mrs', path: './ruleset/google.mrs'}
-  github_domain: {<<: *domain_mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/github.mrs', path: './ruleset/github.mrs'}
-  onedrive_domain: {<<: *domain_mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/onedrive.mrs', path: './ruleset/onedrive.mrs'}
-  microsoftcn_domain: {<<: *domain_mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/microsoft@cn.mrs', path: './ruleset/microsoft@cn.mrs'}
-  microsoft_domain: {<<: *domain_mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/microsoft.mrs', path: './ruleset/microsoft.mrs'}
-  applecn_domain: {<<: *domain_mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/apple@cn.mrs', path: './ruleset/apple@cn.mrs'}
-  apple_domain: {<<: *domain_mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/apple.mrs', path: './ruleset/apple.mrs'}
-  oracle_domain: {<<: *domain_mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/oracle.mrs', path: './ruleset/oracle.mrs'}
-  telegram_domain: {<<: *domain_mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/telegram.mrs', path: './ruleset/telegram.mrs'}
-  tiktok_domain: {<<: *domain_mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/tiktok.mrs', path: './ruleset/tiktok.mrs'}
-  netflix_domain: {<<: *domain_mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/netflix.mrs', path: './ruleset/netflix.mrs'}
-  paypal_domain: {<<: *domain_mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/paypal.mrs', path: './ruleset/paypal.mrs'}
-  binance_domain: {<<: *domain_mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/binance.mrs', path: './ruleset/binance.mrs'}
-  okx_domain: {<<: *domain_mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/okx.mrs', path: './ruleset/okx.mrs'}
-  usd_domain: {<<: *domain_mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-cryptocurrency.mrs', path: './ruleset/category-cryptocurrency.mrs'}
-  steamcn_domain: {<<: *domain_mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/steam@cn.mrs', path: './ruleset/steam@cn.mrs'}
-  steam_domain: {<<: *domain_mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/steam.mrs', path: './ruleset/steam.mrs'}
-  'cn!_domain': {<<: *domain_mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/geolocation-!cn.mrs', path: './ruleset/geolocation-!cn.mrs'}
-  cn_domain: {<<: *domain_mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/cn.mrs', path: './ruleset/cn.mrs'}
-  gamescn_domain: {<<: *domain_mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-games-cn.mrs', path: './ruleset/games-cn.mrs'}
-  games_domain: {<<: *domain_mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-games.mrs', path: './ruleset/games.mrs'}
-#  trackerslist_domain: {<<: *domain_mrs, url: 'https://cdn.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/trackerslist.mrs', path: './ruleset/trackerslist.mrs'}
-  networktest_domain: {<<: *domain_mrs, url: 'https://cdn.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/networktest.mrs', path: './ruleset/networktest.mrs'}
-  ads_domain: {<<: *domain_mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-ads-all.mrs', path: './ruleset/ads.mrs'}
+  private_domain: &domain_mrs {type: http, interval: 86400, proxy: DIRECT, behavior: domain, format: mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.mrs', path: './ruleset/private.mrs'}
+  ai_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.mrs', path: './ruleset/category-ai-!cn.mrs'}
+  youtube_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/youtube.mrs', path: './ruleset/youtube.mrs'}
+  google_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google.mrs', path: './ruleset/google.mrs'}
+  github_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/github.mrs', path: './ruleset/github.mrs'}
+  onedrive_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/onedrive.mrs', path: './ruleset/onedrive.mrs'}
+  microsoftcn_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft@cn.mrs', path: './ruleset/microsoft@cn.mrs'}
+  microsoft_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft.mrs', path: './ruleset/microsoft.mrs'}
+  applecn_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple@cn.mrs', path: './ruleset/apple@cn.mrs'}
+  apple_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple.mrs', path: './ruleset/apple.mrs'}
+  oracle_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/oracle.mrs', path: './ruleset/oracle.mrs'}
+  telegram_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/telegram.mrs', path: './ruleset/telegram.mrs'}
+  tiktok_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/tiktok.mrs', path: './ruleset/tiktok.mrs'}
+  netflix_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/netflix.mrs', path: './ruleset/netflix.mrs'}
+  paypal_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/paypal.mrs', path: './ruleset/paypal.mrs'}
+  binance_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/binance.mrs', path: './ruleset/binance.mrs'}
+  okx_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/okx.mrs', path: './ruleset/okx.mrs'}
+  usd_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-cryptocurrency.mrs', path: './ruleset/category-cryptocurrency.mrs'}
+  steamcn_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/steam@cn.mrs', path: './ruleset/steam@cn.mrs'}
+  steam_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/steam.mrs', path: './ruleset/steam.mrs'}
+  'cn!_domain': {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/geolocation-!cn.mrs', path: './ruleset/geolocation-!cn.mrs'}
+  cn_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs', path: './ruleset/cn.mrs'}
+  gamescn_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-games-cn.mrs', path: './ruleset/games-cn.mrs'}
+  games_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-games.mrs', path: './ruleset/games.mrs'}
+#  trackerslist_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/DustinWin/ruleset_geodata@mihomo-ruleset/trackerslist.mrs', path: './ruleset/trackerslist.mrs'}
+  networktest_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/DustinWin/ruleset_geodata@mihomo-ruleset/networktest.mrs', path: './ruleset/networktest.mrs'}
+  ads_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ads-all.mrs', path: './ruleset/ads.mrs'}
 
   # ===== classical + text =====
-  applications_text: &classical_text {type: http, interval: 86400, proxy: DIRECT, behavior: classical, format: text, url: 'https://cdn.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/applications.list', path: './ruleset/applications.list'}
-  ResourceSite: {<<: *classical_text, url: 'https://cdn.jsdelivr.net/gh/eulac-dev/Proxy@main/Shadowrocket/Rules/ResourceSite.list', path: './ruleset/ResourceSite.list'}
-  PanVod: {<<: *classical_text, url: 'https://cdn.jsdelivr.net/gh/eulac-dev/Proxy@main/Shadowrocket/Rules/PanVod.list', path: './ruleset/PanVod.list'}
+  applications_text: &classical_text {type: http, interval: 86400, proxy: DIRECT, behavior: classical, format: text, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/DustinWin/ruleset_geodata@mihomo-ruleset/applications.list', path: './ruleset/applications.list'}
+  ResourceSite: {<<: *classical_text, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/eulac-dev/Proxy/main/Shadowrocket/Rules/ResourceSite.list', path: './ruleset/ResourceSite.list'}
+  PanVod: {<<: *classical_text, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/eulac-dev/Proxy/main/Shadowrocket/Rules/PanVod.list', path: './ruleset/PanVod.list'}
 
-  googlecn_domain: {<<: *domain_mrs, url: 'https://cdn.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/google-cn.mrs', path: './ruleset/google-cn.mrs'}
-  disney_domain: {<<: *domain_mrs, url: 'https://cdn.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/disney.mrs', path: './ruleset/disney.mrs'}
-  max_domain: {<<: *domain_mrs, url: 'https://cdn.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/max.mrs', path: './ruleset/max.mrs'}
-  primevideo_domain: {<<: *domain_mrs, url: 'https://cdn.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/primevideo.mrs', path: './ruleset/primevideo.mrs'}
-  bilibili_domain: {<<: *domain_mrs, url: 'https://cdn.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/bilibili.mrs', path: './ruleset/bilibili.mrs'}
-  spotify_domain: {<<: *domain_mrs, url: 'https://cdn.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/spotify.mrs', path: './ruleset/spotify.mrs'}
-  media_domain: {<<: *domain_mrs, url: 'https://cdn.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/media.mrs', path: './ruleset/media.mrs'}
-  gfw_domain: {<<: *domain_mrs, url: 'https://cdn.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/gfw.mrs', path: './ruleset/gfw.mrs'}
+  googlecn_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/DustinWin/ruleset_geodata@mihomo-ruleset/google-cn.mrs', path: './ruleset/google-cn.mrs'}
+  disney_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/DustinWin/ruleset_geodata@mihomo-ruleset/disney.mrs', path: './ruleset/disney.mrs'}
+  max_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/DustinWin/ruleset_geodata@mihomo-ruleset/max.mrs', path: './ruleset/max.mrs'}
+  primevideo_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/DustinWin/ruleset_geodata@mihomo-ruleset/primevideo.mrs', path: './ruleset/primevideo.mrs'}
+  bilibili_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/DustinWin/ruleset_geodata@mihomo-ruleset/bilibili.mrs', path: './ruleset/bilibili.mrs'}
+  spotify_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/DustinWin/ruleset_geodata@mihomo-ruleset/spotify.mrs', path: './ruleset/spotify.mrs'}
+  media_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/DustinWin/ruleset_geodata@mihomo-ruleset/media.mrs', path: './ruleset/media.mrs'}
+  gfw_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/DustinWin/ruleset_geodata@mihomo-ruleset/gfw.mrs', path: './ruleset/gfw.mrs'}
 
   # ===== ipcidr + mrs =====
-  google_ip: &ipcidr_mrs {type: http, interval: 86400, proxy: DIRECT, behavior: ipcidr, format: mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/google.mrs', path: './ruleset/google_ip.mrs'}
-  apple_ip: {<<: *ipcidr_mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo-lite/geoip/apple.mrs', path: './ruleset/apple_ip.mrs'}
-  telegram_ip: {<<: *ipcidr_mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/telegram.mrs', path: './ruleset/telegram_ip.mrs'}
-  netflix_ip: {<<: *ipcidr_mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/netflix.mrs', path: './ruleset/netflix_ip.mrs'}
-  cn_ip: {<<: *ipcidr_mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/cn.mrs', path: './ruleset/cn_ip.mrs'}
-  private_ip: {<<: *ipcidr_mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/private.mrs', path: './ruleset/private_ip.mrs'}
-  media_ip: {<<: *ipcidr_mrs, url: 'https://cdn.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/mediaip.mrs', path: './ruleset/mediaip.mrs'}
+  google_ip: &ipcidr_mrs {type: http, interval: 86400, proxy: DIRECT, behavior: ipcidr, format: mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/google.mrs', path: './ruleset/google_ip.mrs'}
+  apple_ip: {<<: *ipcidr_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo-lite/geoip/apple.mrs', path: './ruleset/apple_ip.mrs'}
+  telegram_ip: {<<: *ipcidr_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/telegram.mrs', path: './ruleset/telegram_ip.mrs'}
+  netflix_ip: {<<: *ipcidr_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/netflix.mrs', path: './ruleset/netflix_ip.mrs'}
+  cn_ip: {<<: *ipcidr_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.mrs', path: './ruleset/cn_ip.mrs'}
+  private_ip: {<<: *ipcidr_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/private.mrs', path: './ruleset/private_ip.mrs'}
+  media_ip: {<<: *ipcidr_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/DustinWin/ruleset_geodata@mihomo-ruleset/mediaip.mrs', path: './ruleset/mediaip.mrs'}
 
