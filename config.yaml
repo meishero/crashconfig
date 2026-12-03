@@ -313,7 +313,7 @@ proxy-groups:
   - {name: Wallet, type: select, proxies: *full_list, icon: 'https://cdn.jsdelivr.net/gh/s0lnce/mofish-icon@main/mihomo/pure/corner/wallet.png'}
   - {name: OneDrive, type: select, proxies: *full_list, default-selected: DIRECT, icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/OneDrive.png'}
   - {name: Microsoft, type: select, proxies: *full_list, default-selected: DIRECT, icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Microsoft.png'}
-  - {name: Apple, type: select, proxies: *full_list, icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Apple.png'}
+  - {name: Apple, type: select, proxies: *full_list, default-selected: DIRECT, icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Apple.png'}
 
 # 规则路由
 rules:
