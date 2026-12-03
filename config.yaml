@@ -328,6 +328,7 @@ proxy-groups:
   - {name: OneDrive, type: select, proxies: *full_list, default-selected: DIRECT, icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/OneDrive.png'}
   - {name: Microsoft, type: select, proxies: *full_list, default-selected: DIRECT, icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Microsoft.png'}
   - {name: Apple, type: select, proxies: *full_list, default-selected: DIRECT, icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Apple.png'}
+  - {name: Oracle, type: select, proxies: *full_list, default-selected: DIRECT, icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Oracle.png'}
 
 # 规则路由
 rules:
@@ -491,6 +492,7 @@ rules:
   - RULE-SET,telegram_domain,Telegram
   - RULE-SET,onedrive_domain,OneDrive
   - RULE-SET,microsoft_domain,Microsoft
+  - RULE-SET,oracle_domain,Oracle
   - RULE-SET,apple_domain,Apple
   - RULE-SET,steam_domain,Steam
   - RULE-SET,games_domain,Games
@@ -544,6 +546,7 @@ rule-providers:
   microsoft_domain: {<<: *domain_mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/microsoft.mrs', path: './ruleset/microsoft.mrs'}
   applecn_domain: {<<: *domain_mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/apple@cn.mrs', path: './ruleset/apple@cn.mrs'}
   apple_domain: {<<: *domain_mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/apple.mrs', path: './ruleset/apple.mrs'}
+  oracle_domain: {<<: *domain_mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/oracle.mrs', path: './ruleset/oracle.mrs'}
   telegram_domain: {<<: *domain_mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/telegram.mrs', path: './ruleset/telegram.mrs'}
   tiktok_domain: {<<: *domain_mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/tiktok.mrs', path: './ruleset/tiktok.mrs'}
   netflix_domain: {<<: *domain_mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/netflix.mrs', path: './ruleset/netflix.mrs'}
