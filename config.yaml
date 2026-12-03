@@ -328,7 +328,7 @@ proxy-groups:
   - {name: OneDrive, type: select, proxies: *full_list, default-selected: DIRECT, icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/OneDrive.png'}
   - {name: Microsoft, type: select, proxies: *full_list, default-selected: DIRECT, icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Microsoft.png'}
   - {name: Apple, type: select, proxies: *full_list, default-selected: DIRECT, icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Apple.png'}
-  - {name: Oracle, type: select, proxies: *full_list, default-selected: DIRECT, icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Oracle.png'}
+  - {name: Oracle, type: select, proxies: *full_list, default-selected: DIRECT, icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Dark/Oracle.png'}
 
 # 规则路由
 rules:
