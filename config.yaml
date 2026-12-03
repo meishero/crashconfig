@@ -127,16 +127,30 @@ ntp:
 tun:
   enable: true
   stack: mips   ##如果内核版本大于v1.19.31，此处可以改为自研协议栈 mips ，理论上性能更好。
-  dns-hijack: ["any:53", "tcp://any:53"]
-  auto-route: true
-  auto-redirect: true  #仅支持 Linux，自动配置 iptables/nftables 重定向 TCP，需 auto-route 已启用
-  auto-detect-interface: true
-  strict-route: true
+  dns-hijack: ["any:53", "tcp://any:53"] #在 native 基础上额外拦截发往其他网卡的 53 端口流量（Windows 需 strict-route，Linux 需 auto-redirect）
+  auto-route: true #配置路由表
+  auto-redirect: true  # 自动配置 iptables 以重定向 TCP 连接。仅支持 Linux。带有 auto-redirect 的 auto-route 现在可以在路由器上按预期工作，无需干预。 #仅支持 Linux，自动配置 iptables/nftables 重定向 TCP，需 auto-route 已启用
+  auto-detect-interface: true  #自动识别出口网卡
+# strict-route: true # 将所有连接路由到 tun 来防止泄漏，但你的设备将无法其他设备被访问
+
+# disable-icmp-forwarding: true # 禁用 ICMP 转发，防止某些情况下的 ICMP 环回问题，ping 将不会显示真实的延迟
+# congestion-controller: cubic # TCP congestion controller: cubic, reno, bbr, or bbr3; only effective on mips
+# route-address-set: # 将指定规则集中的目标 IP CIDR 规则添加到防火墙, 不匹配的流量将绕过路由, 仅支持 Linux，且需要 nftables，`auto-route` 和 `auto-redirect` 已启用。
   route-exclude-address-set: #将规则集 IP 加入防火墙使其绕过路由，仅支持 Linux，且需要 nftables 以及 auto-route 和 auto-redirect 已启用
-    - cn_ip
+    - cn_ip   #AI说是 最多能设置4500条左右 超过的还是会漏掉 shellcrash自己是设置cnip绕过了 和这个原理估计类似
   loopback-address:    # ← 新增：把 10.7.0.1 当本机回环  模拟LocalDevVPN ios自签功能
     - 10.7.0.1
-    
+# Android 用户和应用规则仅在 Android 下被支持
+# 并且需要 auto-route
+
+# include-android-user: # 限制被路由的 Android 用户
+# - 0
+# - 10
+# include-package: # 限制被路由的 Android 应用包名
+# - com.android.chrome
+# exclude-package: # 排除被路由的 Android 应用包名
+# - com.android.captiveportallogin
+  
 # 流量嗅探
 sniffer:
 # 默认dnsmod=dnsnormal 前提fakeip模式
