@@ -339,6 +339,9 @@ rules:
   - IP-CIDR,1.1.1.1/32,默认代理,no-resolve  #dns开启遵循规则时，如果没有nameserver没有指定#走节点  那就要在这里在这里走规则  快速返回掉 虽然下面也会命中 这里快点走
   - IP-CIDR,8.8.8.8/32,默认代理,no-resolve  #dns开启遵循规则时，如果没有nameserver没有指定#走节点  那就要在这里在这里走规则  快速返回掉 虽然下面也会命中 这里快点走  
 
+#  - IP-CIDR,161.118.237.166/32,DIRECT  #vps 已被墙
+  - DOMAIN-SUFFIX,oracle.sc.omtrdc.net,DIRECT #oracle cloud 访问的遗漏补充
+  
   - DOMAIN-SUFFIX,googleapis.cn,Google      #Hosts已经添加了 这里保底
   - DOMAIN-SUFFIX,xn--ngstr-lra8j.com,Google #Google商店的东西
   
