@@ -323,7 +323,7 @@ proxy-groups:
   - {name: 一元机场vip手动选择, type: select, use: [一元机场vip], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Clubhouse.png'}
 
   # 漏网之鱼 —— 定义 &full_list
-  - {name: 漏网之鱼, type: select, proxies: &full_list [默认代理, 电信代理, 移动代理, VPS-SG直连, 一元机场vip代理[(备用), 电信自动选择, 电信手动选择, 电信故障转移, 电信负载均衡散列, 电信负载均衡轮询, 移动自动选择, 移动手动选择, 移动故障转移, 移动负载均衡散列, 移动负载均衡轮询, 一元机场vip自动选择, 一元机场vip手动选择, DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png'}
+  - {name: 漏网之鱼, type: select, proxies: &full_list [默认代理, 电信代理, 移动代理, VPS-SG直连, 一元机场vip代理(备用), 电信自动选择, 电信手动选择, 电信故障转移, 电信负载均衡散列, 电信负载均衡轮询, 移动自动选择, 移动手动选择, 移动故障转移, 移动负载均衡散列, 移动负载均衡轮询, 一元机场vip自动选择, 一元机场vip手动选择, DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png'}
 
   - {name: Ads, type: select, proxies: [REJECT-DROP, PASS, DIRECT, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Advertising.png'}
   - {name: AI, type: select, proxies: *full_list, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/AI.png'}
