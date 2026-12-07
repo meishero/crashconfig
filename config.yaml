@@ -291,46 +291,49 @@ dns:
 # 代理策略组
 proxy-groups:
   # 默认代理
-  - {name: 默认代理, type: select, proxies: [电信代理, 移动代理, VPS-SG-CFCDN, VPS-SG直连(禁止使用), 一元机场vip代理(备用), DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/s0lnce/mofish-icon/main/mihomo/pure/corner/select.png'}
+  - {name: 默认代理, type: select, proxies: [EdgeTunnel电信代理, EdgeTunnel移动代理, 自建VPS代理, 一元机场vip代理(备用), DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/s0lnce/mofish-icon/main/mihomo/pure/corner/select.png'}
 
-  # 电信代理
-  - {name: 电信代理, type: select, proxies: [电信自动选择, 电信手动选择, 电信故障转移, 电信负载均衡散列, 电信负载均衡轮询, DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/s0lnce/mofish-icon/main/mihomo/pure/corner/select.png'}
+  # EdgeTunnel电信代理
+  - {name: EdgeTunnel电信代理, type: select, proxies: [EdgeTunnel电信自动选择, EdgeTunnel电信手动选择, EdgeTunnel电信故障转移, EdgeTunnel电信负载均衡散列, EdgeTunnel电信负载均衡轮询, DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/s0lnce/mofish-icon/main/mihomo/pure/corner/select.png'}
 
-  # 移动代理
-  - {name: 移动代理, type: select, proxies: [移动自动选择, 移动手动选择, 移动故障转移, 移动负载均衡散列, 移动负载均衡轮询, DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/s0lnce/mofish-icon/main/mihomo/pure/corner/select.png'}
+  # EdgeTunnel移动代理
+  - {name: EdgeTunnel移动代理, type: select, proxies: [EdgeTunnel移动自动选择, EdgeTunnel移动手动选择, EdgeTunnel移动故障转移, EdgeTunnel移动负载均衡散列, EdgeTunnel移动负载均衡轮询, DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/s0lnce/mofish-icon/main/mihomo/pure/corner/select.png'}
 
+  # 自建VPS代理
+  - {name: 自建VPS代理, type: select, proxies: [VPS-SG-CFCDN, VPS-SG直连(禁止使用), DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/s0lnce/mofish-icon/main/mihomo/pure/corner/select.png'}
+  
   # 一元机场vip
   - {name: 一元机场vip代理(备用), type: select, proxies: [一元机场vip自动选择, 一元机场vip手动选择, DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/s0lnce/mofish-icon/main/mihomo/pure/corner/select.png'}
 
-  # 电信自动选择
-  - {name: 电信自动选择, type: url-test, url: 'https://cp.cloudflare.com/generate_204', interval: 234, tolerance: 38, empty-fallback: REJECT, use: [edgetunnel-dianxin], lazy: true, timeout: 2000, max-failed-times: 3, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png'}
+  # EdgeTunnel电信自动选择
+  - {name: EdgeTunnel电信自动选择, type: url-test, url: 'https://cp.cloudflare.com/generate_204', interval: 234, tolerance: 38, empty-fallback: REJECT, use: [edgetunnel-dianxin], lazy: true, timeout: 2000, max-failed-times: 3, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png'}
 
-  # 电信手动选择
-  - {name: 电信手动选择, type: select, use: [edgetunnel-dianxin], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Clubhouse.png'}
+  # EdgeTunnel电信手动选择
+  - {name: EdgeTunnel电信手动选择, type: select, use: [edgetunnel-dianxin], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Clubhouse.png'}
 
-  # 电信故障转移
-  - {name: 电信故障转移, type: fallback, url: 'https://cp.cloudflare.com/generate_204', interval: 234, empty-fallback: REJECT, use: [edgetunnel-dianxin], lazy: true, timeout: 2000, max-failed-times: 3, hidden: true, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/ULB.png'}
+  # EdgeTunnel电信故障转移
+  - {name: EdgeTunnel电信故障转移, type: fallback, url: 'https://cp.cloudflare.com/generate_204', interval: 234, empty-fallback: REJECT, use: [edgetunnel-dianxin], lazy: true, timeout: 2000, max-failed-times: 3, hidden: true, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/ULB.png'}
 
-  # 电信负载均衡散列
-  - {name: 电信负载均衡散列, type: load-balance, url: 'https://cp.cloudflare.com/generate_204', interval: 234, empty-fallback: REJECT, use: [edgetunnel-dianxin], lazy: true, timeout: 2000, max-failed-times: 3, hidden: true, strategy: consistent-hashing, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Round_Robin_1.png'}
+  # EdgeTunnel电信负载均衡散列
+  - {name: EdgeTunnel电信负载均衡散列, type: load-balance, url: 'https://cp.cloudflare.com/generate_204', interval: 234, empty-fallback: REJECT, use: [edgetunnel-dianxin], lazy: true, timeout: 2000, max-failed-times: 3, hidden: true, strategy: consistent-hashing, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Round_Robin_1.png'}
 
-  # 电信负载均衡轮询
-  - {name: 电信负载均衡轮询, type: load-balance, url: 'https://cp.cloudflare.com/generate_204', interval: 234, empty-fallback: REJECT, use: [edgetunnel-dianxin], lazy: true, timeout: 2000, max-failed-times: 3, hidden: true, strategy: round-robin, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Round_Robin.png'}
+  # EdgeTunnel电信负载均衡轮询
+  - {name: EdgeTunnel电信负载均衡轮询, type: load-balance, url: 'https://cp.cloudflare.com/generate_204', interval: 234, empty-fallback: REJECT, use: [edgetunnel-dianxin], lazy: true, timeout: 2000, max-failed-times: 3, hidden: true, strategy: round-robin, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Round_Robin.png'}
 
-  # 移动自动选择
-  - {name: 移动自动选择, type: url-test, url: 'https://cp.cloudflare.com/generate_204', interval: 234, tolerance: 38, empty-fallback: REJECT, use: [edgetunnel-yidong], lazy: true, timeout: 2000, max-failed-times: 3, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png'}
+  # EdgeTunnel移动自动选择
+  - {name: EdgeTunnel移动自动选择, type: url-test, url: 'https://cp.cloudflare.com/generate_204', interval: 234, tolerance: 38, empty-fallback: REJECT, use: [edgetunnel-yidong], lazy: true, timeout: 2000, max-failed-times: 3, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png'}
 
-  # 移动手动选择
-  - {name: 移动手动选择, type: select, use: [edgetunnel-yidong], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Clubhouse.png'}
+  # EdgeTunnel移动手动选择
+  - {name: EdgeTunnel移动手动选择, type: select, use: [edgetunnel-yidong], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Clubhouse.png'}
 
-  # 移动故障转移
-  - {name: 移动故障转移, type: fallback, url: 'https://cp.cloudflare.com/generate_204', interval: 234, empty-fallback: REJECT, use: [edgetunnel-yidong], lazy: true, timeout: 2000, max-failed-times: 3, hidden: true, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/ULB.png'}
+  # EdgeTunnel移动故障转移
+  - {name: EdgeTunnel移动故障转移, type: fallback, url: 'https://cp.cloudflare.com/generate_204', interval: 234, empty-fallback: REJECT, use: [edgetunnel-yidong], lazy: true, timeout: 2000, max-failed-times: 3, hidden: true, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/ULB.png'}
 
-  # 移动负载均衡散列
-  - {name: 移动负载均衡散列, type: load-balance, url: 'https://cp.cloudflare.com/generate_204', interval: 234, empty-fallback: REJECT, use: [edgetunnel-yidong], lazy: true, timeout: 2000, max-failed-times: 3, strategy: consistent-hashing, hidden: true, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Round_Robin_1.png'}
+  # EdgeTunnel移动负载均衡散列
+  - {name: EdgeTunnel移动负载均衡散列, type: load-balance, url: 'https://cp.cloudflare.com/generate_204', interval: 234, empty-fallback: REJECT, use: [edgetunnel-yidong], lazy: true, timeout: 2000, max-failed-times: 3, strategy: consistent-hashing, hidden: true, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Round_Robin_1.png'}
 
-  # 移动负载均衡轮询
-  - {name: 移动负载均衡轮询, type: load-balance, url: 'https://cp.cloudflare.com/generate_204', interval: 234, empty-fallback: REJECT, use: [edgetunnel-yidong], lazy: true, timeout: 2000, max-failed-times: 3, strategy: round-robin, hidden: true, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Round_Robin.png'}
+  # EdgeTunnel移动负载均衡轮询
+  - {name: EdgeTunnel移动负载均衡轮询, type: load-balance, url: 'https://cp.cloudflare.com/generate_204', interval: 234, empty-fallback: REJECT, use: [edgetunnel-yidong], lazy: true, timeout: 2000, max-failed-times: 3, strategy: round-robin, hidden: true, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Round_Robin.png'}
 
   # 一元机场vip自动选择
   - {name: 一元机场vip自动选择, type: url-test, url: 'https://cp.cloudflare.com/generate_204', interval: 234, tolerance: 38, empty-fallback: REJECT, use: [一元机场vip], lazy: true, timeout: 2000, max-failed-times: 3, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png'}
@@ -339,7 +342,7 @@ proxy-groups:
   - {name: 一元机场vip手动选择, type: select, use: [一元机场vip], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Clubhouse.png'}
 
   # 漏网之鱼 —— 定义 &full_list
-  - {name: 漏网之鱼, type: select, proxies: &full_list [默认代理, 电信代理, 移动代理, VPS-SG-CFCDN, VPS-SG直连(禁止使用), 一元机场vip代理(备用), 电信自动选择, 电信手动选择, 电信故障转移, 电信负载均衡散列, 电信负载均衡轮询, 移动自动选择, 移动手动选择, 移动故障转移, 移动负载均衡散列, 移动负载均衡轮询, 一元机场vip自动选择, 一元机场vip手动选择, DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png'}
+  - {name: 漏网之鱼, type: select, proxies: &full_list [默认代理, EdgeTunnel电信代理, EdgeTunnel移动代理, 自建VPS代理, 一元机场vip代理(备用), EdgeTunnel电信自动选择, EdgeTunnel电信手动选择, EdgeTunnel电信故障转移, EdgeTunnel电信负载均衡散列, EdgeTunnel电信负载均衡轮询, EdgeTunnel移动自动选择, EdgeTunnel移动手动选择, EdgeTunnel移动故障转移, EdgeTunnel移动负载均衡散列, EdgeTunnel移动负载均衡轮询, 一元机场vip自动选择, 一元机场vip手动选择, DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png'}
 
   - {name: Ads, type: select, proxies: [REJECT-DROP, PASS, DIRECT, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Advertising.png'}
   - {name: AI, type: select, proxies: *full_list, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/AI.png'}
