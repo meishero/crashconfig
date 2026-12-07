@@ -118,13 +118,13 @@ proxies:
     tls: true
     servername: oracle2.wangyue2025.dpdns.org
     client-fingerprint: chrome
-    alpn:
-      - h2
+#    alpn:
+#      - h2
     ws-opts:
       path: /js/asset
       headers:
         Host: oracle2.wangyue2025.dpdns.org
-    udp: false  # WebSocket 基于 TCP，UDP 不可用
+    udp: true  # WebSocket 基于 TCP，UDP 不可用
 
 # 基础设置
 mode: rule
