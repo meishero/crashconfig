@@ -142,7 +142,7 @@ ipv6: true
 unified-delay: true
 tcp-concurrent: true
 log-level: warning
-keep-alive-idle: 600
+keep-alive-idle: 300
 keep-alive-interval: 15
 disable-keep-alive: false  # 禁用 TCP Keep Alive，false 即启用 Keep-Alive，连接保持开启，允许多个请求复用同一个 TCP 连接 #目前在android端强制为true
 #experimental: {quic-go-disable-gso: true} #默认false 只有 QUIC 节点异常时才设 true
