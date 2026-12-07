@@ -314,22 +314,22 @@ dns:
 # 代理策略组
 proxy-groups:
   # 默认代理
-  - {name: 默认代理, type: select, proxies: [EdgeTunnel电信代理, EdgeTunnel移动代理, 自建VPS代理电信代理, 自建VPS代理移动代理, 一元机场vip代理(备用), VPS-SG直连(禁止使用), DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/s0lnce/mofish-icon/main/mihomo/pure/corner/select.png'}
+  - {name: 默认代理, type: select, proxies: [EdgeTunnel电信代理, EdgeTunnel移动代理, 自建VPS代理电信代理, 自建VPS代理移动代理, 一元机场vip代理(备用), VPS-SG直连(禁止使用), DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png'}
 
   # EdgeTunnel电信代理
-  - {name: EdgeTunnel电信代理, type: select, proxies: [EdgeTunnel电信自动选择, EdgeTunnel电信手动选择, EdgeTunnel电信故障转移, EdgeTunnel电信负载均衡散列, EdgeTunnel电信负载均衡轮询, DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/s0lnce/mofish-icon/main/mihomo/pure/corner/select.png'}
+  - {name: EdgeTunnel电信代理, type: select, proxies: [EdgeTunnel电信自动选择, EdgeTunnel电信手动选择, EdgeTunnel电信故障转移, EdgeTunnel电信负载均衡散列, EdgeTunnel电信负载均衡轮询, DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png'}
 
   # EdgeTunnel移动代理
-  - {name: EdgeTunnel移动代理, type: select, proxies: [EdgeTunnel移动自动选择, EdgeTunnel移动手动选择, EdgeTunnel移动故障转移, EdgeTunnel移动负载均衡散列, EdgeTunnel移动负载均衡轮询, DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/s0lnce/mofish-icon/main/mihomo/pure/corner/select.png'}
+  - {name: EdgeTunnel移动代理, type: select, proxies: [EdgeTunnel移动自动选择, EdgeTunnel移动手动选择, EdgeTunnel移动故障转移, EdgeTunnel移动负载均衡散列, EdgeTunnel移动负载均衡轮询, DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png'}
 
   # 自建VPS代理电信代理
-  - {name: 自建VPS代理电信代理, type: select, proxies: [自建VPS代理电信自动选择, 自建VPS代理电信手动选择, 自建VPS代理电信故障转移, 自建VPS代理电信负载均衡散列, 自建VPS代理电信负载均衡轮询, DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/s0lnce/mofish-icon/main/mihomo/pure/corner/select.png'}
+  - {name: 自建VPS代理电信代理, type: select, proxies: [自建VPS代理电信自动选择, 自建VPS代理电信手动选择, 自建VPS代理电信故障转移, 自建VPS代理电信负载均衡散列, 自建VPS代理电信负载均衡轮询, DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png'}
   
   # 自建VPS代理移动代理
-  - {name: 自建VPS代理移动代理, type: select, proxies: [自建VPS代理移动自动选择, 自建VPS代理移动手动选择, 自建VPS代理移动故障转移, 自建VPS代理移动负载均衡散列, 自建VPS代理移动负载均衡轮询, DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/s0lnce/mofish-icon/main/mihomo/pure/corner/select.png'}
+  - {name: 自建VPS代理移动代理, type: select, proxies: [自建VPS代理移动自动选择, 自建VPS代理移动手动选择, 自建VPS代理移动故障转移, 自建VPS代理移动负载均衡散列, 自建VPS代理移动负载均衡轮询, DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png'}
   
   # 一元机场vip
-  - {name: 一元机场vip代理(备用), type: select, proxies: [一元机场vip自动选择, 一元机场vip手动选择, DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/s0lnce/mofish-icon/main/mihomo/pure/corner/select.png'}
+  - {name: 一元机场vip代理(备用), type: select, proxies: [一元机场vip自动选择, 一元机场vip手动选择, DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png'}
 
 
 
@@ -412,7 +412,7 @@ proxy-groups:
 
   - {name: Ads, type: select, proxies: [REJECT-DROP, PASS, DIRECT, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Advertising.png'}
   - {name: AI, type: select, proxies: *full_list, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/AI.png'}
-  - {name: NetWorkTest, type: select, proxies: *full_list, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/s0lnce/mofish-icon/main/mihomo/pure/corner/speedtest.png'}
+  - {name: NetWorkTest, type: select, proxies: *full_list, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Speedtest.png'}
   - {name: YouTube, type: select, proxies: *full_list, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/YouTube.png'}
   - {name: Disney+, type: select, proxies: *full_list, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Disney+.png'}
   - {name: HBOMax, type: select, proxies: *full_list, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/HBO_Max.png'}
@@ -427,11 +427,11 @@ proxy-groups:
   - {name: TikTok, type: select, proxies: *full_list, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/TikTok.png'}
   - {name: Steam, type: select, proxies: *full_list, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Steam.png'}
   - {name: Games, type: select, proxies: *full_list, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Game.png'}
-  - {name: Wallet, type: select, proxies: *full_list, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/s0lnce/mofish-icon/main/mihomo/pure/corner/wallet.png'}
+  - {name: Wallet, type: select, proxies: *full_list, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Cryptocurrency.png'}
   - {name: OneDrive, type: select, proxies: *full_list, default-selected: DIRECT, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/OneDrive.png'}
   - {name: Microsoft, type: select, proxies: *full_list, default-selected: DIRECT, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Microsoft.png'}
   - {name: Apple, type: select, proxies: *full_list, default-selected: DIRECT, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Apple.png'}
-  - {name: Oracle, type: select, proxies: *full_list, default-selected: DIRECT, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Dark/Oracle.png'}
+  - {name: Oracle, type: select, proxies: *full_list, default-selected: DIRECT, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Server.png'}
 
 # 规则路由
 rules:
