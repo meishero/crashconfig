@@ -86,7 +86,7 @@ proxies:
         Host: oracle2.wangyue2025.dpdns.org
     udp: false  # WebSocket 基于 TCP，UDP 不可用
 
-  - name: "VPS-SG-CFCDN"
+  - name: "drift29.cf.090227.xyz"    #CF优选域名
     type: vless
     server: oracle2.wangyue2025.dpdns.org
     port: 8443
