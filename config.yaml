@@ -69,7 +69,7 @@ proxies:
 #   cipher: aes-128-gcm
 #   password: password
   # 甲骨文2号 VLESS over WebSocket（裸 IP 直连，SNI/Host 仍用域名匹配证书）
-  - name: "VPS-SG直连"
+  - name: "VPS-SG直连(禁止使用)"
     type: vless
     server: 168.107.68.123
     port: 8443
@@ -291,7 +291,7 @@ dns:
 # 代理策略组
 proxy-groups:
   # 默认代理
-  - {name: 默认代理, type: select, proxies: [电信代理, 移动代理, VPS-SG直连, VPS-SG-CFCDN, 一元机场vip代理(备用), DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/s0lnce/mofish-icon/main/mihomo/pure/corner/select.png'}
+  - {name: 默认代理, type: select, proxies: [电信代理, 移动代理, VPS-SG-CFCDN, VPS-SG直连(禁止使用), 一元机场vip代理(备用), DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/s0lnce/mofish-icon/main/mihomo/pure/corner/select.png'}
 
   # 电信代理
   - {name: 电信代理, type: select, proxies: [电信自动选择, 电信手动选择, 电信故障转移, 电信负载均衡散列, 电信负载均衡轮询, DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/s0lnce/mofish-icon/main/mihomo/pure/corner/select.png'}
@@ -339,7 +339,7 @@ proxy-groups:
   - {name: 一元机场vip手动选择, type: select, use: [一元机场vip], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Clubhouse.png'}
 
   # 漏网之鱼 —— 定义 &full_list
-  - {name: 漏网之鱼, type: select, proxies: &full_list [默认代理, 电信代理, 移动代理, VPS-SG直连, VPS-SG-CFCDN, 一元机场vip代理(备用), 电信自动选择, 电信手动选择, 电信故障转移, 电信负载均衡散列, 电信负载均衡轮询, 移动自动选择, 移动手动选择, 移动故障转移, 移动负载均衡散列, 移动负载均衡轮询, 一元机场vip自动选择, 一元机场vip手动选择, DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png'}
+  - {name: 漏网之鱼, type: select, proxies: &full_list [默认代理, 电信代理, 移动代理, VPS-SG-CFCDN, VPS-SG直连(禁止使用), 一元机场vip代理(备用), 电信自动选择, 电信手动选择, 电信故障转移, 电信负载均衡散列, 电信负载均衡轮询, 移动自动选择, 移动手动选择, 移动故障转移, 移动负载均衡散列, 移动负载均衡轮询, 一元机场vip自动选择, 一元机场vip手动选择, DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png'}
 
   - {name: Ads, type: select, proxies: [REJECT-DROP, PASS, DIRECT, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Advertising.png'}
   - {name: AI, type: select, proxies: *full_list, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/AI.png'}
