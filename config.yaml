@@ -526,7 +526,7 @@ rules:
   - DOMAIN-SUFFIX,178.indevs.in,默认代理 #直连就可以  不一定要代理
 #  - DOMAIN-SUFFIX,veryfast.filegear-sg.me,默认代理  #失效
   - DOMAIN-SUFFIX,cdn.loc.cc,默认代理 #直连就可以  不一定要代理
-  - DOMAIN-SUFFIX,cdn.qd.je,DIRECT #直连就可以  不一定要代理
+#  - DOMAIN-SUFFIX,cdn.qd.je,DIRECT 
 
 #jacktv
   - DOMAIN-SUFFIX,filegear-sg.me,默认代理 #直连就可以  不一定要代理
