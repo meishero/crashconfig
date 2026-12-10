@@ -111,20 +111,26 @@ proxies:
   # 甲骨文2号 VLESS over WebSocket（裸 IP 直连，SNI/Host 仍用域名匹配证书）
   - name: "VPS-SG直连(禁止使用)"
     type: vless
-    server: 168.107.68.123
+    server: 161.118.210.207
     port: 8443
-    uuid: 78d5871b-47ea-453d-bae0-2f7e6ef3d358
-    network: ws
+    uuid: 1bf44766-c797-49ed-8e61-64ae3b67c283
+    udp: true
     tls: true
-    servername: oracle2.wangyue2025.dpdns.org
+    servername: node.meishero.cc.cd
     client-fingerprint: chrome
     alpn:
       - h2
-    ws-opts:
+    network: xhttp
+    xhttp-opts:
       path: /js/asset
-      headers:
-        Host: oracle2.wangyue2025.dpdns.org
-    udp: true  # WebSocket 基于 TCP，UDP 不可用
+      mode: auto
+      x-padding-bytes: 100-1000
+      xmux:
+        max-connections: 3
+        c-max-reuse-times: 0
+        h-max-request-times: 600-900
+        h-max-reusable-secs: 1800-3000
+        h-keep-alive-period: 0
 
 # 基础设置
 mode: rule
