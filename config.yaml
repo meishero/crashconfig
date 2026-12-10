@@ -109,7 +109,7 @@ proxies:
 #   cipher: aes-128-gcm
 #   password: password
   # 甲骨文2号 VLESS over WebSocket（裸 IP 直连，SNI/Host 仍用域名匹配证书）
-  - name: "VPS-SG直连(禁止使用)"
+  - name: "VPS-SG直连xhttp(禁止使用)"
     type: vless
     server: 161.118.210.207
     port: 8443
@@ -131,7 +131,23 @@ proxies:
         h-max-request-times: 600-900
         h-max-reusable-secs: 1800-3000
         h-keep-alive-period: 0
-
+        
+  - name: "VPS-SG直连reality(禁止使用)"
+    type: vless
+    server: 161.118.210.207
+    port: 2087
+    uuid: 9cf734c1-07ab-49a4-8802-64e3ca62c8a7
+    udp: true
+    tls: true
+    flow: xtls-rprx-vision
+    servername: microsoft.com
+    client-fingerprint: chrome
+    network: tcp
+    reality-opts:
+      public-key: 3tHlOHz1viGAemvGFVy-APLo2yJjVoP5VBTubx6MyFY
+      short-id: 80e2fc40
+      support-x25519mlkem768: true
+      
 # 基础设置
 mode: rule
 mixed-port: 7890
@@ -320,7 +336,7 @@ dns:
 # 代理策略组
 proxy-groups:
   # 默认代理
-  - {name: 默认代理, type: select, proxies: [EdgeTunnel电信代理, EdgeTunnel移动代理, VPSCDN电信代理, VPSCDN移动代理, 一元机场vip代理(备用), VPS-SG直连(禁止使用), DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png'}
+  - {name: 默认代理, type: select, proxies: [EdgeTunnel电信代理, EdgeTunnel移动代理, VPSCDN电信代理, VPSCDN移动代理, 一元机场vip代理(备用), VPS-SG直连xhttp(禁止使用), VPS-SG直连reality(禁止使用), DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png'}
 
   # EdgeTunnel电信代理
   - {name: EdgeTunnel电信代理, type: select, proxies: [EdgeTunnel电信自动选择, EdgeTunnel电信手动选择, EdgeTunnel电信故障转移, EdgeTunnel电信负载均衡散列, EdgeTunnel电信负载均衡轮询, DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png'}
@@ -414,7 +430,7 @@ proxy-groups:
 
 
   # 漏网之鱼 —— 定义 &full_list
-  - {name: 漏网之鱼, type: select, proxies: &full_list [默认代理, EdgeTunnel电信代理, EdgeTunnel移动代理, VPSCDN电信代理, VPSCDN移动代理, 一元机场vip代理(备用), VPS-SG直连(禁止使用), DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png'}
+  - {name: 漏网之鱼, type: select, proxies: &full_list [默认代理, EdgeTunnel电信代理, EdgeTunnel移动代理, VPSCDN电信代理, VPSCDN移动代理, 一元机场vip代理(备用), VPS-SG直连xhttp(禁止使用), VPS-SG直连reality(禁止使用), DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png'}
 
   - {name: Ads, type: select, proxies: [REJECT-DROP, PASS, DIRECT, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Advertising.png'}
   - {name: AI, type: select, proxies: *full_list, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/AI.png'}
@@ -635,7 +651,7 @@ rules:
   - RULE-SET,apple_ip,Apple
   - RULE-SET,telegram_ip,Telegram
   - RULE-SET,netflix_ip,NETFLIX
-  - RULE-SET,media_ip,Foreign Media
+#  - RULE-SET,media_ip,Foreign Media
   - RULE-SET,cn_ip,DIRECT
 
 
@@ -672,23 +688,23 @@ rule-providers:
   cn_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs', path: './ruleset/cn.mrs'}
   gamescn_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-games-cn.mrs', path: './ruleset/games-cn.mrs'}
   games_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-games.mrs', path: './ruleset/games.mrs'}
-#  trackerslist_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/DustinWin/ruleset_geodata@mihomo-ruleset/trackerslist.mrs', path: './ruleset/trackerslist.mrs'}
-  networktest_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/DustinWin/ruleset_geodata@mihomo-ruleset/networktest.mrs', path: './ruleset/networktest.mrs'}
+#  trackerslist_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/DustinWin/ruleset_geodata/mihomo-ruleset/trackerslist.mrs', path: './ruleset/trackerslist.mrs'}
+  networktest_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/DustinWin/ruleset_geodata/mihomo-ruleset/networktest.mrs', path: './ruleset/networktest.mrs'}
   ads_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ads-all.mrs', path: './ruleset/ads.mrs'}
 
   # ===== classical + text =====
-  applications_text: &classical_text {type: http, interval: 86400, proxy: DIRECT, behavior: classical, format: text, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/DustinWin/ruleset_geodata@mihomo-ruleset/applications.list', path: './ruleset/applications.list'}
+  applications_text: &classical_text {type: http, interval: 86400, proxy: DIRECT, behavior: classical, format: text, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/DustinWin/ruleset_geodata/mihomo-ruleset/applications.list', path: './ruleset/applications.list'}
   ResourceSite: {<<: *classical_text, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/eulac-dev/Proxy/main/Shadowrocket/Rules/ResourceSite.list', path: './ruleset/ResourceSite.list'}
   PanVod: {<<: *classical_text, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/eulac-dev/Proxy/main/Shadowrocket/Rules/PanVod.list', path: './ruleset/PanVod.list'}
 
-  googlecn_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/DustinWin/ruleset_geodata@mihomo-ruleset/google-cn.mrs', path: './ruleset/google-cn.mrs'}
-  disney_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/DustinWin/ruleset_geodata@mihomo-ruleset/disney.mrs', path: './ruleset/disney.mrs'}
-  max_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/DustinWin/ruleset_geodata@mihomo-ruleset/max.mrs', path: './ruleset/max.mrs'}
-  primevideo_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/DustinWin/ruleset_geodata@mihomo-ruleset/primevideo.mrs', path: './ruleset/primevideo.mrs'}
-  bilibili_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/DustinWin/ruleset_geodata@mihomo-ruleset/bilibili.mrs', path: './ruleset/bilibili.mrs'}
-  spotify_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/DustinWin/ruleset_geodata@mihomo-ruleset/spotify.mrs', path: './ruleset/spotify.mrs'}
-  media_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/DustinWin/ruleset_geodata@mihomo-ruleset/media.mrs', path: './ruleset/media.mrs'}
-  gfw_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/DustinWin/ruleset_geodata@mihomo-ruleset/gfw.mrs', path: './ruleset/gfw.mrs'}
+  googlecn_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/DustinWin/ruleset_geodata/mihomo-ruleset/google-cn.mrs', path: './ruleset/google-cn.mrs'}
+  disney_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/DustinWin/ruleset_geodata/mihomo-ruleset/disney.mrs', path: './ruleset/disney.mrs'}
+  max_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/DustinWin/ruleset_geodata/mihomo-ruleset/max.mrs', path: './ruleset/max.mrs'}
+  primevideo_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/DustinWin/ruleset_geodata/mihomo-ruleset/primevideo.mrs', path: './ruleset/primevideo.mrs'}
+  bilibili_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/DustinWin/ruleset_geodata/mihomo-ruleset/bilibili.mrs', path: './ruleset/bilibili.mrs'}
+  spotify_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/DustinWin/ruleset_geodata/mihomo-ruleset/spotify.mrs', path: './ruleset/spotify.mrs'}
+  media_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/DustinWin/ruleset_geodata/mihomo-ruleset/media.mrs', path: './ruleset/media.mrs'}
+  gfw_domain: {<<: *domain_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/DustinWin/ruleset_geodata/mihomo-ruleset/gfw.mrs', path: './ruleset/gfw.mrs'}
 
   # ===== ipcidr + mrs =====
   google_ip: &ipcidr_mrs {type: http, interval: 86400, proxy: DIRECT, behavior: ipcidr, format: mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/google.mrs', path: './ruleset/google_ip.mrs'}
@@ -697,5 +713,5 @@ rule-providers:
   netflix_ip: {<<: *ipcidr_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/netflix.mrs', path: './ruleset/netflix_ip.mrs'}
   cn_ip: {<<: *ipcidr_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.mrs', path: './ruleset/cn_ip.mrs'}
   private_ip: {<<: *ipcidr_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/private.mrs', path: './ruleset/private_ip.mrs'}
-  media_ip: {<<: *ipcidr_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/DustinWin/ruleset_geodata@mihomo-ruleset/mediaip.mrs', path: './ruleset/mediaip.mrs'}
+#  media_ip: {<<: *ipcidr_mrs, url: 'https://gh-proxy.org/https://raw.githubusercontent.com/DustinWin/ruleset_geodata/mihomo-ruleset/mediaip.mrs', path: './ruleset/mediaip.mrs'}
 
