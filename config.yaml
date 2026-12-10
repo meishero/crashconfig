@@ -39,46 +39,6 @@ proxy-providers:
     filter: '(?i)^(?!.*(官方|剩余|重置|到期|防失联|官网|导航|客服|群|t.me|邀请|返利|循环|网站|网址|获取|订阅|流量|机场|软件|装新|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Author|分享|佣金|返佣|bestcf.pages.dev)).*$'
     url: "https://subyidong.meishero4.dpdns.org/sub/default?token=8afe7869e0a7409f8562226fe578a545&refresh=1"    
     path: "./providers/vps-sg-cdn-yidong.yaml"
-
-  edgetunnel-dianxin:
-    type: http
-    interval: 2100
-    proxy: DIRECT
-    health-check:
-      enable: true
-      lazy: true
-      url: "https://cp.cloudflare.com/generate_204"
-      interval: 234
-      # 并发测速为16
-      # concurrency: 16
-      # 超时时间为1.5s，如果存在丢包重传，时间肯定比较大，扔掉那些丢包严重的
-      timeout: 2000
-    override:
-      udp: true
-      skip-cert-verify: true
-    filter: '(?i)^(?!.*(官方|剩余|重置|到期|防失联|官网|导航|客服|群|t.me|邀请|返利|循环|网站|网址|获取|订阅|流量|机场|软件|装新|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Author|分享|佣金|返佣|bestcf.pages.dev)).*$'
-    url: "https://www0802.meishero2.dpdns.org/sub?token=9b385e4587845a63994ce094f5caec54"
-    path: "./providers/edgetunnel-dianxin.yaml"
-
-  edgetunnel-yidong:
-    type: http
-    interval: 2100
-    proxy: DIRECT
-    health-check:
-      enable: true
-      lazy: true
-      url: "https://cp.cloudflare.com/generate_204"
-      interval: 234
-      # 并发测速为16
-      # concurrency: 16
-      # 超时时间为1.5s，如果存在丢包重传，时间肯定比较大，扔掉那些丢包严重的
-      timeout: 2000
-    override:
-      udp: true
-      skip-cert-verify: true
-    filter: '(?i)^(?!.*(官方|剩余|重置|到期|防失联|官网|导航|客服|群|t.me|邀请|返利|循环|网站|网址|获取|订阅|流量|机场|软件|装新|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Author|分享|佣金|返佣|bestcf.pages.dev)).*$'
-    url: "https://www0802.meishero3.dpdns.org/sub?token=100e27bda76c66ae91f9e09c3f78acda"
-    path: "./providers/edgetunnel-yidong.yaml"
     
   一元机场vip:
     type: http
@@ -297,91 +257,51 @@ dns:
 # 代理策略组
 proxy-groups:
   # 默认代理
-  - {name: 默认代理, type: select, proxies: [VPSCDN电信代理, VPSCDN移动代理, EdgeTunnel电信代理, EdgeTunnel移动代理, 一元机场vip代理(备用), DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png'}
+  - {name: 默认代理, type: select, proxies: [电信代理, 移动代理, 一元机场vip代理(备用), DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png'}
 
 
-  # VPSCDN电信代理
-  - {name: VPSCDN电信代理, type: select, proxies: [VPSCDN电信自动选择, VPSCDN电信手动选择, VPSCDN电信故障转移, VPSCDN电信负载均衡散列, VPSCDN电信负载均衡轮询, DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png'}
+  # 电信代理
+  - {name: 电信代理, type: select, proxies: [电信自动选择, 电信手动选择, 电信故障转移, 电信负载均衡散列, 电信负载均衡轮询, DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png'}
   
-  # VPSCDN移动代理
-  - {name: VPSCDN移动代理, type: select, proxies: [VPSCDN移动自动选择, VPSCDN移动手动选择, VPSCDN移动故障转移, VPSCDN移动负载均衡散列, VPSCDN移动负载均衡轮询, DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png'}
+  # 移动代理
+  - {name: 移动代理, type: select, proxies: [移动自动选择, 移动手动选择, 移动故障转移, 移动负载均衡散列, 移动负载均衡轮询, DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png'}
   
-  # EdgeTunnel电信代理
-  - {name: EdgeTunnel电信代理, type: select, proxies: [EdgeTunnel电信自动选择, EdgeTunnel电信手动选择, EdgeTunnel电信故障转移, EdgeTunnel电信负载均衡散列, EdgeTunnel电信负载均衡轮询, DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png'}
-
-  # EdgeTunnel移动代理
-  - {name: EdgeTunnel移动代理, type: select, proxies: [EdgeTunnel移动自动选择, EdgeTunnel移动手动选择, EdgeTunnel移动故障转移, EdgeTunnel移动负载均衡散列, EdgeTunnel移动负载均衡轮询, DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png'}
-
   # 一元机场vip
   - {name: 一元机场vip代理(备用), type: select, proxies: [一元机场vip自动选择, 一元机场vip手动选择, DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png'}
 
 
 
-  # VPSCDN电信自动选择
-  - {name: VPSCDN电信自动选择, type: url-test, url: 'https://cp.cloudflare.com/generate_204', interval: 234, tolerance: 38, empty-fallback: REJECT, use: [vps-sg-cdn-dianxin], lazy: true, timeout: 2000, max-failed-times: 3, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png'}
+  # 电信自动选择
+  - {name: 电信自动选择, type: url-test, url: 'https://cp.cloudflare.com/generate_204', interval: 234, tolerance: 38, empty-fallback: REJECT, use: [vps-sg-cdn-dianxin], lazy: true, timeout: 2000, max-failed-times: 3, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png'}
 
-  # VPSCDN电信手动选择
-  - {name: VPSCDN电信手动选择, type: select, use: [vps-sg-cdn-dianxin], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Clubhouse.png'}
+  # 电信手动选择
+  - {name: 电信手动选择, type: select, use: [vps-sg-cdn-dianxin], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Clubhouse.png'}
 
-  # VPSCDN电信故障转移
-  - {name: VPSCDN电信故障转移, type: fallback, url: 'https://cp.cloudflare.com/generate_204', interval: 234, empty-fallback: REJECT, use: [vps-sg-cdn-dianxin], lazy: true, timeout: 2000, max-failed-times: 3, hidden: true, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/ULB.png'}
+  # 电信故障转移
+  - {name: 电信故障转移, type: fallback, url: 'https://cp.cloudflare.com/generate_204', interval: 234, empty-fallback: REJECT, use: [vps-sg-cdn-dianxin], lazy: true, timeout: 2000, max-failed-times: 3, hidden: true, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/ULB.png'}
 
-  # VPSCDN电信负载均衡散列
-  - {name: VPSCDN电信负载均衡散列, type: load-balance, url: 'https://cp.cloudflare.com/generate_204', interval: 234, empty-fallback: REJECT, use: [vps-sg-cdn-dianxin], lazy: true, timeout: 2000, max-failed-times: 3, hidden: true, strategy: consistent-hashing, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Round_Robin_1.png'}
+  # 电信负载均衡散列
+  - {name: 电信负载均衡散列, type: load-balance, url: 'https://cp.cloudflare.com/generate_204', interval: 234, empty-fallback: REJECT, use: [vps-sg-cdn-dianxin], lazy: true, timeout: 2000, max-failed-times: 3, hidden: true, strategy: consistent-hashing, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Round_Robin_1.png'}
 
-  # VPSCDN电信负载均衡轮询
-  - {name: VPSCDN电信负载均衡轮询, type: load-balance, url: 'https://cp.cloudflare.com/generate_204', interval: 234, empty-fallback: REJECT, use: [vps-sg-cdn-dianxin], lazy: true, timeout: 2000, max-failed-times: 3, hidden: true, strategy: round-robin, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Round_Robin.png'}
-
-
-
-  # VPSCDN移动自动选择
-  - {name: VPSCDN移动自动选择, type: url-test, url: 'https://cp.cloudflare.com/generate_204', interval: 234, tolerance: 38, empty-fallback: REJECT, use: [vps-sg-cdn-yidong], lazy: true, timeout: 2000, max-failed-times: 3, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png'}
-
-  # VPSCDN移动手动选择
-  - {name: VPSCDN移动手动选择, type: select, use: [vps-sg-cdn-yidong], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Clubhouse.png'}
-
-  # VPSCDN移动故障转移
-  - {name: VPSCDN移动故障转移, type: fallback, url: 'https://cp.cloudflare.com/generate_204', interval: 234, empty-fallback: REJECT, use: [vps-sg-cdn-yidong], lazy: true, timeout: 2000, max-failed-times: 3, hidden: true, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/ULB.png'}
-
-  # VPSCDN移动负载均衡散列
-  - {name: VPSCDN移动负载均衡散列, type: load-balance, url: 'https://cp.cloudflare.com/generate_204', interval: 234, empty-fallback: REJECT, use: [vps-sg-cdn-yidong], lazy: true, timeout: 2000, max-failed-times: 3, strategy: consistent-hashing, hidden: true, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Round_Robin_1.png'}
-
-  # VPSCDN移动负载均衡轮询
-  - {name: VPSCDN移动负载均衡轮询, type: load-balance, url: 'https://cp.cloudflare.com/generate_204', interval: 234, empty-fallback: REJECT, use: [vps-sg-cdn-yidong], lazy: true, timeout: 2000, max-failed-times: 3, strategy: round-robin, hidden: true, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Round_Robin.png'}
+  # 电信负载均衡轮询
+  - {name: 电信负载均衡轮询, type: load-balance, url: 'https://cp.cloudflare.com/generate_204', interval: 234, empty-fallback: REJECT, use: [vps-sg-cdn-dianxin], lazy: true, timeout: 2000, max-failed-times: 3, hidden: true, strategy: round-robin, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Round_Robin.png'}
 
 
 
-  # EdgeTunnel电信自动选择
-  - {name: EdgeTunnel电信自动选择, type: url-test, url: 'https://cp.cloudflare.com/generate_204', interval: 234, tolerance: 38, empty-fallback: REJECT, use: [edgetunnel-dianxin], lazy: true, timeout: 2000, max-failed-times: 3, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png'}
+  # 移动自动选择
+  - {name: 移动自动选择, type: url-test, url: 'https://cp.cloudflare.com/generate_204', interval: 234, tolerance: 38, empty-fallback: REJECT, use: [vps-sg-cdn-yidong], lazy: true, timeout: 2000, max-failed-times: 3, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png'}
 
-  # EdgeTunnel电信手动选择
-  - {name: EdgeTunnel电信手动选择, type: select, use: [edgetunnel-dianxin], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Clubhouse.png'}
+  # 移动手动选择
+  - {name: 移动手动选择, type: select, use: [vps-sg-cdn-yidong], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Clubhouse.png'}
 
-  # EdgeTunnel电信故障转移
-  - {name: EdgeTunnel电信故障转移, type: fallback, url: 'https://cp.cloudflare.com/generate_204', interval: 234, empty-fallback: REJECT, use: [edgetunnel-dianxin], lazy: true, timeout: 2000, max-failed-times: 3, hidden: true, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/ULB.png'}
+  # 移动故障转移
+  - {name: 移动故障转移, type: fallback, url: 'https://cp.cloudflare.com/generate_204', interval: 234, empty-fallback: REJECT, use: [vps-sg-cdn-yidong], lazy: true, timeout: 2000, max-failed-times: 3, hidden: true, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/ULB.png'}
 
-  # EdgeTunnel电信负载均衡散列
-  - {name: EdgeTunnel电信负载均衡散列, type: load-balance, url: 'https://cp.cloudflare.com/generate_204', interval: 234, empty-fallback: REJECT, use: [edgetunnel-dianxin], lazy: true, timeout: 2000, max-failed-times: 3, hidden: true, strategy: consistent-hashing, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Round_Robin_1.png'}
+  # 移动负载均衡散列
+  - {name: 移动负载均衡散列, type: load-balance, url: 'https://cp.cloudflare.com/generate_204', interval: 234, empty-fallback: REJECT, use: [vps-sg-cdn-yidong], lazy: true, timeout: 2000, max-failed-times: 3, strategy: consistent-hashing, hidden: true, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Round_Robin_1.png'}
 
-  # EdgeTunnel电信负载均衡轮询
-  - {name: EdgeTunnel电信负载均衡轮询, type: load-balance, url: 'https://cp.cloudflare.com/generate_204', interval: 234, empty-fallback: REJECT, use: [edgetunnel-dianxin], lazy: true, timeout: 2000, max-failed-times: 3, hidden: true, strategy: round-robin, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Round_Robin.png'}
-
-
-
-  # EdgeTunnel移动自动选择
-  - {name: EdgeTunnel移动自动选择, type: url-test, url: 'https://cp.cloudflare.com/generate_204', interval: 234, tolerance: 38, empty-fallback: REJECT, use: [edgetunnel-yidong], lazy: true, timeout: 2000, max-failed-times: 3, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png'}
-
-  # EdgeTunnel移动手动选择
-  - {name: EdgeTunnel移动手动选择, type: select, use: [edgetunnel-yidong], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Clubhouse.png'}
-
-  # EdgeTunnel移动故障转移
-  - {name: EdgeTunnel移动故障转移, type: fallback, url: 'https://cp.cloudflare.com/generate_204', interval: 234, empty-fallback: REJECT, use: [edgetunnel-yidong], lazy: true, timeout: 2000, max-failed-times: 3, hidden: true, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/ULB.png'}
-
-  # EdgeTunnel移动负载均衡散列
-  - {name: EdgeTunnel移动负载均衡散列, type: load-balance, url: 'https://cp.cloudflare.com/generate_204', interval: 234, empty-fallback: REJECT, use: [edgetunnel-yidong], lazy: true, timeout: 2000, max-failed-times: 3, strategy: consistent-hashing, hidden: true, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Round_Robin_1.png'}
-
-  # EdgeTunnel移动负载均衡轮询
-  - {name: EdgeTunnel移动负载均衡轮询, type: load-balance, url: 'https://cp.cloudflare.com/generate_204', interval: 234, empty-fallback: REJECT, use: [edgetunnel-yidong], lazy: true, timeout: 2000, max-failed-times: 3, strategy: round-robin, hidden: true, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Round_Robin.png'}
+  # 移动负载均衡轮询
+  - {name: 移动负载均衡轮询, type: load-balance, url: 'https://cp.cloudflare.com/generate_204', interval: 234, empty-fallback: REJECT, use: [vps-sg-cdn-yidong], lazy: true, timeout: 2000, max-failed-times: 3, strategy: round-robin, hidden: true, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Round_Robin.png'}
 
 
 
@@ -394,7 +314,7 @@ proxy-groups:
 
 
   # 漏网之鱼 —— 定义 &full_list
-  - {name: 漏网之鱼, type: select, proxies: &full_list [默认代理, VPSCDN电信代理, VPSCDN移动代理, EdgeTunnel电信代理, EdgeTunnel移动代理, 一元机场vip代理(备用), DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png'}
+  - {name: 漏网之鱼, type: select, proxies: &full_list [默认代理, 电信代理, 移动代理, 一元机场vip代理(备用), DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png'}
 
   - {name: Ads, type: select, proxies: [REJECT-DROP, PASS, DIRECT, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Advertising.png'}
   - {name: AI, type: select, proxies: *full_list, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/AI.png'}
