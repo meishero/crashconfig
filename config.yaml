@@ -300,6 +300,22 @@ proxy-groups:
   - {name: 默认代理, type: select, proxies: [VPSCDN电信代理, VPSCDN移动代理, EdgeTunnel电信代理, EdgeTunnel移动代理, 一元机场vip代理(备用), DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png'}
 
 
+  # VPSCDN电信代理
+  - {name: VPSCDN电信代理, type: select, proxies: [VPSCDN电信自动选择, VPSCDN电信手动选择, VPSCDN电信故障转移, VPSCDN电信负载均衡散列, VPSCDN电信负载均衡轮询, DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png'}
+  
+  # VPSCDN移动代理
+  - {name: VPSCDN移动代理, type: select, proxies: [VPSCDN移动自动选择, VPSCDN移动手动选择, VPSCDN移动故障转移, VPSCDN移动负载均衡散列, VPSCDN移动负载均衡轮询, DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png'}
+  
+  # EdgeTunnel电信代理
+  - {name: EdgeTunnel电信代理, type: select, proxies: [EdgeTunnel电信自动选择, EdgeTunnel电信手动选择, EdgeTunnel电信故障转移, EdgeTunnel电信负载均衡散列, EdgeTunnel电信负载均衡轮询, DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png'}
+
+  # EdgeTunnel移动代理
+  - {name: EdgeTunnel移动代理, type: select, proxies: [EdgeTunnel移动自动选择, EdgeTunnel移动手动选择, EdgeTunnel移动故障转移, EdgeTunnel移动负载均衡散列, EdgeTunnel移动负载均衡轮询, DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png'}
+
+  # 一元机场vip
+  - {name: 一元机场vip代理(备用), type: select, proxies: [一元机场vip自动选择, 一元机场vip手动选择, DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png'}
+
+
 
   # VPSCDN电信自动选择
   - {name: VPSCDN电信自动选择, type: url-test, url: 'https://cp.cloudflare.com/generate_204', interval: 234, tolerance: 38, empty-fallback: REJECT, use: [vps-sg-cdn-dianxin], lazy: true, timeout: 2000, max-failed-times: 3, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png'}
@@ -332,23 +348,6 @@ proxy-groups:
 
   # VPSCDN移动负载均衡轮询
   - {name: VPSCDN移动负载均衡轮询, type: load-balance, url: 'https://cp.cloudflare.com/generate_204', interval: 234, empty-fallback: REJECT, use: [vps-sg-cdn-yidong], lazy: true, timeout: 2000, max-failed-times: 3, strategy: round-robin, hidden: true, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Round_Robin.png'}
-
-
-
-  # EdgeTunnel电信代理
-  - {name: EdgeTunnel电信代理, type: select, proxies: [EdgeTunnel电信自动选择, EdgeTunnel电信手动选择, EdgeTunnel电信故障转移, EdgeTunnel电信负载均衡散列, EdgeTunnel电信负载均衡轮询, DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png'}
-
-  # EdgeTunnel移动代理
-  - {name: EdgeTunnel移动代理, type: select, proxies: [EdgeTunnel移动自动选择, EdgeTunnel移动手动选择, EdgeTunnel移动故障转移, EdgeTunnel移动负载均衡散列, EdgeTunnel移动负载均衡轮询, DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png'}
-
-  # VPSCDN电信代理
-  - {name: VPSCDN电信代理, type: select, proxies: [VPSCDN电信自动选择, VPSCDN电信手动选择, VPSCDN电信故障转移, VPSCDN电信负载均衡散列, VPSCDN电信负载均衡轮询, DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png'}
-  
-  # VPSCDN移动代理
-  - {name: VPSCDN移动代理, type: select, proxies: [VPSCDN移动自动选择, VPSCDN移动手动选择, VPSCDN移动故障转移, VPSCDN移动负载均衡散列, VPSCDN移动负载均衡轮询, DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png'}
-  
-  # 一元机场vip
-  - {name: 一元机场vip代理(备用), type: select, proxies: [一元机场vip自动选择, 一元机场vip手动选择, DIRECT, REJECT-DROP, REJECT], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png'}
 
 
 
