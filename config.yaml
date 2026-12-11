@@ -7,7 +7,7 @@ proxy-providers:
     health-check:
       enable: true
       lazy: true
-      url: "https://cp.cloudflare.com/generate_204"
+      url: "https://www.gstatic.com/generate_204"
       interval: 234
       # 并发测速为16
       # concurrency: 16
@@ -27,7 +27,7 @@ proxy-providers:
     health-check:
       enable: true
       lazy: true
-      url: "https://cp.cloudflare.com/generate_204"
+      url: "https://www.gstatic.com/generate_204"
       interval: 234
       # 并发测速为16
       # concurrency: 16
@@ -47,7 +47,7 @@ proxy-providers:
     health-check:
       enable: true
       lazy: true
-      url: "https://cp.cloudflare.com/generate_204"
+      url: "https://www.gstatic.com/generate_204"
       interval: 234
       # 并发测速为16
       # concurrency: 16
@@ -272,41 +272,41 @@ proxy-groups:
 
 
   # 电信自动选择
-  - {name: 电信自动选择, type: url-test, url: 'https://cp.cloudflare.com/generate_204', interval: 234, tolerance: 38, empty-fallback: REJECT, use: [vps-sg-cdn-dianxin], lazy: true, timeout: 2000, max-failed-times: 3, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png'}
+  - {name: 电信自动选择, type: url-test, url: 'https://www.gstatic.com/generate_204', interval: 234, tolerance: 38, empty-fallback: REJECT, use: [vps-sg-cdn-dianxin], lazy: true, timeout: 2000, max-failed-times: 3, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png'}
 
   # 电信手动选择
   - {name: 电信手动选择, type: select, use: [vps-sg-cdn-dianxin], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Clubhouse.png'}
 
   # 电信故障转移
-  - {name: 电信故障转移, type: fallback, url: 'https://cp.cloudflare.com/generate_204', interval: 234, empty-fallback: REJECT, use: [vps-sg-cdn-dianxin], lazy: true, timeout: 2000, max-failed-times: 3, hidden: true, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/ULB.png'}
+  - {name: 电信故障转移, type: fallback, url: 'https://www.gstatic.com/generate_204', interval: 234, empty-fallback: REJECT, use: [vps-sg-cdn-dianxin], lazy: true, timeout: 2000, max-failed-times: 3, hidden: true, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/ULB.png'}
 
   # 电信负载均衡散列
-  - {name: 电信负载均衡散列, type: load-balance, url: 'https://cp.cloudflare.com/generate_204', interval: 234, empty-fallback: REJECT, use: [vps-sg-cdn-dianxin], lazy: true, timeout: 2000, max-failed-times: 3, hidden: true, strategy: consistent-hashing, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Round_Robin_1.png'}
+  - {name: 电信负载均衡散列, type: load-balance, url: 'https://www.gstatic.com/generate_204', interval: 234, empty-fallback: REJECT, use: [vps-sg-cdn-dianxin], lazy: true, timeout: 2000, max-failed-times: 3, hidden: true, strategy: consistent-hashing, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Round_Robin_1.png'}
 
   # 电信负载均衡轮询
-  - {name: 电信负载均衡轮询, type: load-balance, url: 'https://cp.cloudflare.com/generate_204', interval: 234, empty-fallback: REJECT, use: [vps-sg-cdn-dianxin], lazy: true, timeout: 2000, max-failed-times: 3, hidden: true, strategy: round-robin, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Round_Robin.png'}
+  - {name: 电信负载均衡轮询, type: load-balance, url: 'https://www.gstatic.com/generate_204', interval: 234, empty-fallback: REJECT, use: [vps-sg-cdn-dianxin], lazy: true, timeout: 2000, max-failed-times: 3, hidden: true, strategy: round-robin, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Round_Robin.png'}
 
 
 
   # 移动自动选择
-  - {name: 移动自动选择, type: url-test, url: 'https://cp.cloudflare.com/generate_204', interval: 234, tolerance: 38, empty-fallback: REJECT, use: [vps-sg-cdn-yidong], lazy: true, timeout: 2000, max-failed-times: 3, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png'}
+  - {name: 移动自动选择, type: url-test, url: 'https://www.gstatic.com/generate_204', interval: 234, tolerance: 38, empty-fallback: REJECT, use: [vps-sg-cdn-yidong], lazy: true, timeout: 2000, max-failed-times: 3, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png'}
 
   # 移动手动选择
   - {name: 移动手动选择, type: select, use: [vps-sg-cdn-yidong], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Clubhouse.png'}
 
   # 移动故障转移
-  - {name: 移动故障转移, type: fallback, url: 'https://cp.cloudflare.com/generate_204', interval: 234, empty-fallback: REJECT, use: [vps-sg-cdn-yidong], lazy: true, timeout: 2000, max-failed-times: 3, hidden: true, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/ULB.png'}
+  - {name: 移动故障转移, type: fallback, url: 'https://www.gstatic.com/generate_204', interval: 234, empty-fallback: REJECT, use: [vps-sg-cdn-yidong], lazy: true, timeout: 2000, max-failed-times: 3, hidden: true, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/ULB.png'}
 
   # 移动负载均衡散列
-  - {name: 移动负载均衡散列, type: load-balance, url: 'https://cp.cloudflare.com/generate_204', interval: 234, empty-fallback: REJECT, use: [vps-sg-cdn-yidong], lazy: true, timeout: 2000, max-failed-times: 3, strategy: consistent-hashing, hidden: true, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Round_Robin_1.png'}
+  - {name: 移动负载均衡散列, type: load-balance, url: 'https://www.gstatic.com/generate_204', interval: 234, empty-fallback: REJECT, use: [vps-sg-cdn-yidong], lazy: true, timeout: 2000, max-failed-times: 3, strategy: consistent-hashing, hidden: true, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Round_Robin_1.png'}
 
   # 移动负载均衡轮询
-  - {name: 移动负载均衡轮询, type: load-balance, url: 'https://cp.cloudflare.com/generate_204', interval: 234, empty-fallback: REJECT, use: [vps-sg-cdn-yidong], lazy: true, timeout: 2000, max-failed-times: 3, strategy: round-robin, hidden: true, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Round_Robin.png'}
+  - {name: 移动负载均衡轮询, type: load-balance, url: 'https://www.gstatic.com/generate_204', interval: 234, empty-fallback: REJECT, use: [vps-sg-cdn-yidong], lazy: true, timeout: 2000, max-failed-times: 3, strategy: round-robin, hidden: true, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Round_Robin.png'}
 
 
 
   # 一元机场vip自动选择
-  - {name: 一元机场vip自动选择, type: url-test, url: 'https://cp.cloudflare.com/generate_204', interval: 234, tolerance: 38, empty-fallback: REJECT, use: [一元机场vip], lazy: true, timeout: 2000, max-failed-times: 3, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png'}
+  - {name: 一元机场vip自动选择, type: url-test, url: 'https://www.gstatic.com/generate_204', interval: 234, tolerance: 38, empty-fallback: REJECT, use: [一元机场vip], lazy: true, timeout: 2000, max-failed-times: 3, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png'}
 
   # 一元机场vip手动选择
   - {name: 一元机场vip手动选择, type: select, use: [一元机场vip], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Clubhouse.png'}
