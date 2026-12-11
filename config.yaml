@@ -17,7 +17,7 @@ proxy-providers:
       udp: true
       skip-cert-verify: true
     filter: '(?i)^(?!.*(官方|剩余|重置|到期|防失联|官网|导航|客服|群|t.me|邀请|返利|循环|网站|网址|获取|订阅|流量|机场|软件|装新|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Author|分享|佣金|返佣|bestcf.pages.dev)).*$'
-    url: "https://subdianxin.meishero4.dpdns.org/sub/default?token=8afe7869e0a7409f8562226fe578a545&refresh=1"
+    url: "https://www0802.meishero3.dpdns.org/sub?token=100e27bda76c66ae91f9e09c3f78acda&b64"
     path: "./providers/vps-sg-cdn-dianxin.yaml"
 
   vps-sg-cdn-yidong:
@@ -37,8 +37,7 @@ proxy-providers:
       udp: true
       skip-cert-verify: true
     filter: '(?i)^(?!.*(官方|剩余|重置|到期|防失联|官网|导航|客服|群|t.me|邀请|返利|循环|网站|网址|获取|订阅|流量|机场|软件|装新|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Author|分享|佣金|返佣|bestcf.pages.dev)).*$'
-#    url: "https://58807.cc.cd/sub?uuid=1bf44766-c797-49ed-8e61-64ae3b67c283&alpn=http%2F1.1&encryption=none&fp=chrome&host=node.95080205.xyz&path=%2Fjs%2Fasset&security=tls&sni=node.95080205.xyz&type=ws"        
-    url: "https://subyidong.meishero4.dpdns.org/sub/default?token=8afe7869e0a7409f8562226fe578a545&refresh=1"    
+    url: "https://www0802.meishero3.dpdns.org/sub?token=100e27bda76c66ae91f9e09c3f78acda"    
     path: "./providers/vps-sg-cdn-yidong.yaml"
     
   一元机场vip:
@@ -273,7 +272,7 @@ proxy-groups:
 
 
   # 电信自动选择
-  - {name: 电信自动选择, type: url-test, url: 'https://cp.cloudflare.com/generate_204', interval: 234, tolerance: 38, empty-fallback: REJECT, use: [vps-sg-cdn-dianxin], lazy: true, timeout: 2000, max-failed-times: 3, hidden: true, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png'}
+  - {name: 电信自动选择, type: url-test, url: 'https://cp.cloudflare.com/generate_204', interval: 234, tolerance: 38, empty-fallback: REJECT, use: [vps-sg-cdn-dianxin], lazy: true, timeout: 2000, max-failed-times: 3, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png'}
 
   # 电信手动选择
   - {name: 电信手动选择, type: select, use: [vps-sg-cdn-dianxin], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Clubhouse.png'}
@@ -290,7 +289,7 @@ proxy-groups:
 
 
   # 移动自动选择
-  - {name: 移动自动选择, type: url-test, url: 'https://cp.cloudflare.com/generate_204', interval: 234, tolerance: 38, empty-fallback: REJECT, use: [vps-sg-cdn-yidong], lazy: true, timeout: 2000, max-failed-times: 3, hidden: true, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png'}
+  - {name: 移动自动选择, type: url-test, url: 'https://cp.cloudflare.com/generate_204', interval: 234, tolerance: 38, empty-fallback: REJECT, use: [vps-sg-cdn-yidong], lazy: true, timeout: 2000, max-failed-times: 3, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png'}
 
   # 移动手动选择
   - {name: 移动手动选择, type: select, use: [vps-sg-cdn-yidong], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Clubhouse.png'}
@@ -307,7 +306,7 @@ proxy-groups:
 
 
   # 一元机场vip自动选择
-  - {name: 一元机场vip自动选择, type: url-test, url: 'https://cp.cloudflare.com/generate_204', interval: 234, tolerance: 38, empty-fallback: REJECT, use: [一元机场vip], lazy: true, timeout: 2000, max-failed-times: 3, hidden: true, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png'}
+  - {name: 一元机场vip自动选择, type: url-test, url: 'https://cp.cloudflare.com/generate_204', interval: 234, tolerance: 38, empty-fallback: REJECT, use: [一元机场vip], lazy: true, timeout: 2000, max-failed-times: 3, icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png'}
 
   # 一元机场vip手动选择
   - {name: 一元机场vip手动选择, type: select, use: [一元机场vip], icon: 'https://gh-proxy.org/https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Clubhouse.png'}
