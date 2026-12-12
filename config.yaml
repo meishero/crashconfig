@@ -17,7 +17,8 @@ proxy-providers:
       udp: true
       skip-cert-verify: true
     filter: '(?i)^(?!.*(官方|剩余|重置|到期|防失联|官网|导航|客服|群|t.me|邀请|返利|循环|网站|网址|获取|订阅|流量|机场|软件|装新|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Author|分享|佣金|返佣|bestcf.pages.dev)).*$'
-    url: "https://www0802.meishero2.dpdns.org/sub?token=9b385e4587845a63994ce094f5caec54"
+#    url: "https://www0802.meishero2.dpdns.org/sub?token=9b385e4587845a63994ce094f5caec54"
+    url: "https://subdianxin.meishero4.dpdns.org/sub/default?token=8afe7869e0a7409f8562226fe578a545"
     path: "./providers/vps-sg-cdn-dianxin.yaml"
 
   vps-sg-cdn-yidong:
@@ -37,7 +38,8 @@ proxy-providers:
       udp: true
       skip-cert-verify: true
     filter: '(?i)^(?!.*(官方|剩余|重置|到期|防失联|官网|导航|客服|群|t.me|邀请|返利|循环|网站|网址|获取|订阅|流量|机场|软件|装新|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Author|分享|佣金|返佣|bestcf.pages.dev)).*$'
-    url: "https://www0802.meishero3.dpdns.org/sub?token=100e27bda76c66ae91f9e09c3f78acda"    
+ #   url: "https://www0802.meishero3.dpdns.org/sub?token=100e27bda76c66ae91f9e09c3f78acda"    
+    url: "https://subyidong.meishero4.dpdns.org/sub/default?token=8afe7869e0a7409f8562226fe578a545"    
     path: "./providers/vps-sg-cdn-yidong.yaml"
     
   一元机场vip:
